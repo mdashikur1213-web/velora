@@ -808,3 +808,129 @@ button:not(:disabled):active {transform:translateY(1px) scale(.985)}
  .goal-actions .goal-edit-button,.history-clear-button {min-height:35px;padding:7px 10px;font-size:10px}
  .goal-actions {gap:7px}
 }
+
+
+/* VELORA unified button system: consistent sizing, alignment and interaction */
+:root {
+  --velora-control-height: 42px;
+  --velora-control-radius: 11px;
+  --velora-control-font: 12px;
+}
+button {
+  box-sizing: border-box;
+  min-height: var(--velora-control-height);
+  border-radius: var(--velora-control-radius);
+  font-family: inherit;
+  font-size: var(--velora-control-font);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .1px;
+}
+button:focus-visible {
+  outline: 3px solid rgba(102,129,190,.55);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+.primary {
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+.primary.small {
+  min-height: 40px;
+  padding: 10px 15px;
+  font-size: 11px;
+  letter-spacing: .2px;
+}
+.nav {
+  min-height: 43px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  font-size: 12px;
+}
+.text-action,.forgot,.auth-resend {
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: 9px;
+}
+.icon-action,.close,.password-toggle,.switch-circle {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+}
+.icon-action {width:40px;height:40px;min-height:40px}
+.close {width:38px;height:38px;min-height:38px}
+.password-toggle {width:38px;height:38px;min-height:38px;padding:0}
+.switch-circle {width:42px;height:42px;min-height:42px}
+.row-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.approve-btn,.reject-btn,.toggle {
+  min-height:36px;
+  padding:8px 12px;
+  border-radius:9px;
+  font-size:11px;
+  line-height:1;
+}
+.analytics-period button {
+  min-height:36px;
+  min-width:84px;
+  padding:8px 14px;
+  border-radius:9px;
+  font-size:11px;
+}
+.history-clear-button {
+  min-height:39px;
+  padding:9px 13px;
+}
+.goal-actions {
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:stretch;
+  gap:10px;
+}
+.goal-actions > button {
+  width:100%;
+  min-width:0;
+  min-height:48px;
+  height:48px;
+  margin:0;
+  padding:11px 14px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:13px;
+  font-size:12px;
+  font-weight:750;
+  line-height:1;
+  white-space:nowrap;
+}
+.goal-actions > .challenge-checkin {
+  letter-spacing:.45px;
+}
+.goal-actions > .goal-edit-button {
+  border:1px solid #d5deeb;
+  background:linear-gradient(145deg,#f1f4f9,#e4e9f1);
+  color:#5d7097;
+  box-shadow:5px 5px 12px rgba(166,177,195,.28),-5px -5px 12px rgba(255,255,255,.88);
+}
+.goal-actions > .goal-edit-button:hover:not(:disabled) {
+  background:#edf2fa;
+  border-color:#bfcbe0;
+  color:#435f97;
+}
+.goal-actions > button:disabled {
+  opacity:.48;
+  cursor:not-allowed;
+}
+@media(max-width:520px) {
+  .goal-actions {grid-template-columns:1fr 1fr;gap:8px}
+  .goal-actions > button {min-height:44px;height:44px;padding:9px 8px;font-size:10px;gap:5px}
+  .goal-actions > button svg {width:13px;height:13px;flex:0 0 auto}
+  .analytics-period button {min-width:0;padding:8px 11px}
+}
+@media(max-width:360px) {
+  .goal-actions {grid-template-columns:1fr}
+  .goal-actions > button {height:42px;min-height:42px}
+}
