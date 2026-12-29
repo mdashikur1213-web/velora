@@ -37,3 +37,43 @@
 .auth footer{position:relative;z-index:2}
 @media(max-width:480px){.auth .authcard{padding:28px 22px;border-radius:27px}.auth .auth-orb-one{width:120px;height:120px}.auth .switch{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.auth .auth-orb,.auth .auth-swipe,.auth .auth-ripple,.auth .primary:before{animation:none!important}.auth-stage .auth-face{transition:none}}
+
+
+/* Color-reactive focus animation for every authentication form control */
+.auth .field input,
+.auth .field select,
+.auth .pass {
+  position: relative;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#e8ecf2,#e8ecf2) padding-box,
+    conic-gradient(from var(--velora-focus-angle,0deg),#ff78bd,#a78bfa,#6495ff,#54d8f2,#ff78bd) border-box;
+  background-size:100% 100%,100% 100%;
+  transition:box-shadow .28s ease,filter .28s ease,background-position .28s ease;
+}
+.auth .field:focus-within input,
+.auth .field:focus-within select,
+.auth .field .pass:focus-within {
+  animation:veloraFocusHue 3s linear infinite;
+  box-shadow:
+    inset 3px 3px 7px #cbd1d9,
+    inset -3px -3px 7px #fff,
+    0 0 0 2px #ffffff,
+    0 0 12px #a78bfa88,
+    0 0 23px #54d8f277;
+  filter:saturate(1.12);
+}
+.auth .field input:focus,
+.auth .field select:focus {outline:none}
+.auth .field .pass:focus-within {border-color:transparent}
+.auth .pass input {border:0;background:transparent;animation:none!important}
+.auth .pass:focus-within input {box-shadow:none;filter:none}
+@keyframes veloraFocusHue {
+  0% {--velora-focus-angle:0deg}
+  100% {--velora-focus-angle:360deg}
+}
+@media(prefers-reduced-motion:reduce) {
+  .auth .field:focus-within input,
+  .auth .field:focus-within select,
+  .auth .field .pass:focus-within {animation:none}
+}
