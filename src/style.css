@@ -563,3 +563,7 @@
  .admin-stats .stat {padding:15px}
  .admin-stats .stat strong {font-size:17px}
 }
+
+
+.challenge-checkin {margin-top:14px;width:auto;min-width:150px;padding:11px 16px;font-size:10px}
+.challenge-checkin:disabled {opacity:.55;cursor:not-allowed}
