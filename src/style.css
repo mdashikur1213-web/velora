@@ -780,3 +780,31 @@ button:not(:disabled):active {transform:translateY(1px) scale(.985)}
 
 /* Goal comparison */
 .goal-comparison>.stats{margin-bottom:18px}.comparison-panel,.comparison-table-panel{padding:24px}.comparison-heading h2{margin:7px 0 5px;color:#52627d}.comparison-heading p{font-size:12px}.comparison-list{display:grid;gap:22px;margin-top:24px}.comparison-item{min-width:0}.comparison-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.comparison-title>div{display:grid;gap:5px}.comparison-title strong{color:#52627d;font-size:13px}.comparison-title small{color:#8a96a8;font-size:10px;text-transform:capitalize}.comparison-title>b{color:#5873a8;font-size:18px}.comparison-track{height:10px;margin:10px 0;border-radius:99px;background:#d9e0ea;overflow:hidden;box-shadow:inset 2px 2px 4px #c5ccd8}.comparison-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#8da8d2,#5d79b5);transition:width .5s ease}.comparison-values{display:flex;flex-wrap:wrap;gap:8px 18px;color:#8793a7;font-size:10px}.comparison-table-panel{margin-top:16px}.comparison-table-panel h2{margin:0 0 15px;color:#52627d;font-size:17px}.comparison-table-panel table{min-width:580px}@media(max-width:600px){.comparison-panel,.comparison-table-panel{padding:16px}.comparison-values{gap:7px 12px}.comparison-table-panel table{min-width:520px}}
+
+
+/* Refined actions and goal duration controls */
+.goal-actions .goal-edit-button,.history-clear-button {
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:36px;padding:8px 13px;border:1px solid #d7deea;border-radius:10px;
+ background:linear-gradient(145deg,#f1f4f9,#e4e9f1);color:#5d7097;
+ box-shadow:3px 3px 7px rgba(166,177,195,.34),-3px -3px 7px rgba(255,255,255,.9);
+ font:inherit;font-size:11px;font-weight:750;letter-spacing:.1px;cursor:pointer;
+}
+.goal-actions .goal-edit-button:hover,.history-clear-button:hover {
+ color:#435f97;border-color:#bfcbe0;background:#edf2fa;
+ box-shadow:4px 5px 10px rgba(166,177,195,.3),-3px -3px 8px #fff;
+}
+.goal-actions .goal-edit-button:disabled {opacity:.45;cursor:not-allowed}
+.history-clear-button {white-space:nowrap;min-height:39px;padding-inline:12px}
+.modal .field select[name="duration"],.modal .field input[name="customDuration"] {
+ width:100%;min-height:43px;padding:10px 12px;border:1px solid #d8dfeb;border-radius:10px;
+ background:#f4f6fa;color:#53627d;font:inherit;font-size:13px;
+ box-shadow:inset 2px 2px 4px rgba(185,195,211,.2),inset -2px -2px 4px rgba(255,255,255,.8);
+}
+.modal .field select[name="duration"]:focus,.modal .field input[name="customDuration"]:focus {
+ outline:2px solid rgba(102,129,190,.32);outline-offset:1px;border-color:#91a5cb;
+}
+@media(max-width:600px) {
+ .goal-actions .goal-edit-button,.history-clear-button {min-height:35px;padding:7px 10px;font-size:10px}
+ .goal-actions {gap:7px}
+}
