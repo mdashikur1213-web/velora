@@ -79,7 +79,7 @@ function AdminDashboard({user,profile,onOpenMySavings}:{user:User;profile:Profil
    supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(100)
   ]);
   const firstError=[u,d,t,c,p,l].find(x=>x.error)?.error;if(firstError)setError(firstError.message);
-  setUsers((u.data??[]) as AdminRow[]);setDeposits((d.data??[]) as AdminDeposit[]);setTransactions(t.data??[]);setChallenges(c.data??[]);setPaymentMethods(p.data??[]);setLogs(l.data??[]);const latest=(l.data??[])[0]?.created_at;if(latest&&!localStorage.getItem('velora-audit-last-seen'))localStorage.setItem('velora-audit-last-seen',latest);setBusy(false);
+  setUsers((u.data??[]) as AdminRow[]);setDeposits((d.data??[]) as AdminDeposit[]);setTransactions(t.data??[]);setChallenges(c.data??[]);setPaymentMethods(p.data??[]);setLogs(l.data??[]);const latest=(l.data??[])[0]?.created_at;const seen=localStorage.getItem('velora-audit-last-seen');if(latest&&!seen)localStorage.setItem('velora-audit-last-seen',latest);else if(latest&&seen&&new Date(latest)>new Date(seen)&&page!=='Audit Logs')setHasUnreadLogs(true);setBusy(false);
  }
  useEffect(()=>{void load()},[]);
  useEffect(()=>{if(!supabase)return;const channel=supabase.channel('velora-admin-audit-notifications').on('postgres_changes',{event:'INSERT',schema:'public',table:'audit_logs'},()=>{setHasUnreadLogs(true);void load()}).subscribe();return()=>{void supabase!.removeChannel(channel)}},[]);
