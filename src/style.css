@@ -720,3 +720,12 @@
  .savings-intro {margin:15px 0 22px}
  .goal-target {font-size:22px}
 }
+
+
+/* Savings activity ledger */
+.goal-finance {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 12px}
+.goal-finance span {display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:rgba(255,255,255,.56);font-size:11px;color:#78849a}
+.goal-finance b {font-size:13px;color:#35445f;font-weight:750}
+.goal-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.amount-negative {color:#c34f61!important;font-weight:700}
+@media(max-width:520px){.goal-finance{gap:5px}.goal-finance span{padding:8px 6px;font-size:10px}.goal-finance b{font-size:11px}}
