@@ -497,3 +497,69 @@
 @media(prefers-reduced-motion:reduce) {
  .auth .auth-success-card,.auth .auth-success-icon {animation:none}
 }
+
+
+/* VELORA member and founder dashboards */
+.admin-layout aside {width:258px}
+.admin-layout aside .brand {margin-bottom:34px}
+.admin-layout .main header>div {display:flex;align-items:center;gap:14px}
+.admin-role-pill,.status-pill {display:inline-flex;align-items:center;padding:6px 10px;border-radius:20px;background:#e0e8fa;color:#657db7;font-size:9px;font-weight:800;letter-spacing:1px}
+.icon-action {display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#e7ebf0;color:#7082ad;box-shadow:5px 5px 10px #cbd1d9,-5px -5px 10px #fff}
+.admin-stats {grid-template-columns:repeat(4,minmax(0,1fr))}
+.admin-columns {display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.admin-columns .panel {max-width:none;min-width:0}
+.admin-feedback {padding:10px 14px;border-radius:12px;background:#e7ebf0}
+.panel-toolbar {display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.panel-toolbar h2 {margin:0}
+.searchbox {display:flex;align-items:center;gap:8px;min-width:220px;padding:9px 12px;border-radius:12px;background:#e7ebf0;box-shadow:inset 4px 4px 8px #cbd1d9,inset -4px -4px 8px #fff;color:#8290a8}
+.searchbox input {min-width:0;width:100%;border:0;outline:0;background:transparent;color:#46536b;font-size:12px}
+.table-wrap {width:100%;overflow:auto;margin-top:14px}
+.table-wrap table {width:100%;border-collapse:separate;border-spacing:0;min-width:640px;text-align:left;font-size:12px}
+.table-wrap th {padding:12px 13px;color:#8994a5;font-size:10px;font-weight:700;letter-spacing:.5px;border-bottom:1px solid #d5dce5;white-space:nowrap}
+.table-wrap td {padding:13px;border-bottom:1px solid #dce1e8;color:#5c687d;vertical-align:middle}
+.table-wrap td strong {display:block;color:#46536b;font-size:12px}
+.table-wrap td small {display:block;margin-top:4px;color:#98a1ae;font-size:10px;overflow-wrap:anywhere;max-width:210px}
+.table-wrap code {font-size:10px;white-space:normal;overflow-wrap:anywhere}
+.status-pill.pending {background:#fff1d8;color:#b37a20}
+.status-pill.approved {background:#ddf3e9;color:#278568}
+.status-pill.rejected {background:#f9e2e7;color:#bd5366}
+.row-actions {display:flex;gap:7px}
+.approve-btn,.reject-btn,.toggle {display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;border:0;border-radius:9px;font-size:10px;font-weight:700;white-space:nowrap}
+.approve-btn {background:#dff3e9;color:#278568}
+.reject-btn {background:#f9e2e7;color:#bd5366}
+.approve-btn:disabled,.reject-btn:disabled {opacity:.5;cursor:wait}
+.text-action {margin-top:12px;border:0;background:transparent;color:#687db5;font-size:12px;font-weight:700}
+.role-select {border:0;border-radius:8px;padding:7px;background:#e7ebf0;color:#5e6f98;box-shadow:inset 3px 3px 6px #cbd1d9,inset -3px -3px 6px #fff;font-size:11px}
+.method-admin-list {display:grid;gap:12px;margin-top:18px}
+.method-admin-list>div,.settings-row {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px;border-radius:13px;background:#e7ebf0;box-shadow:5px 5px 10px #cbd1d9,-5px -5px 10px #fff}
+.method-admin-list strong,.settings-row strong {display:block;color:#4e5d78;font-size:13px}
+.method-admin-list small {display:block;margin-top:4px;color:#929cac;font-size:10px}
+.toggle.enabled {background:#ddf3e9;color:#278568}
+.toggle:not(.enabled) {background:#f9e2e7;color:#bd5366}
+.settings-row {margin:12px 0}
+.settings-row span {color:#8792a3;font-size:12px}
+.amount-positive {color:#278568!important;font-weight:700}
+.amount-negative {color:#bd5366!important;font-weight:700}
+.admin-layout .content {max-width:1280px}
+@media(max-width:1000px) {
+ .admin-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-columns {grid-template-columns:1fr}
+}
+@media(max-width:760px) {
+ .admin-layout aside {width:70px}
+ .admin-layout aside .brand {font-size:0;margin-left:6px}
+ .admin-layout aside .brandicon {flex:none}
+ .admin-layout aside>small {font-size:0}
+ .admin-layout .nav {font-size:0;justify-content:center;padding:14px 4px}
+ .admin-layout .sidebottom p {font-size:0}
+ .admin-layout .main header>div {gap:7px}
+ .admin-role-pill {font-size:8px;padding:5px 7px}
+ .admin-layout .content {padding:24px 14px}
+ .panel-toolbar {align-items:stretch}
+ .searchbox {min-width:100%}
+}
+@media(max-width:430px) {
+ .admin-stats {grid-template-columns:1fr 1fr;gap:10px}
+ .admin-stats .stat {padding:15px}
+ .admin-stats .stat strong {font-size:17px}
+}
