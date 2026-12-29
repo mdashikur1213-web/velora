@@ -573,3 +573,101 @@
 .member-payment-info>div {padding:14px;border-radius:13px;background:#e7ebf0;box-shadow:inset 4px 4px 8px #cbd1d9,inset -4px -4px 8px #fff}
 .member-payment-info strong {color:#5d70a3;font-size:12px}
 .member-payment-info p {margin:6px 0 0;color:#8792a3;font-size:11px;line-height:1.6;white-space:pre-wrap}
+
+
+/* Premium dashboard motion and depth */
+.layout:not(.auth) {background:radial-gradient(ellipse at 85% 0%,#f4f6fb 0%,#e7ebf0 42%,#e3e8ef 100%);perspective:1400px}
+.layout:not(.auth) .main {position:relative;isolation:isolate}
+.layout:not(.auth) .main:before {content:"";position:fixed;z-index:-1;top:90px;right:-130px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#b7c8f044,transparent 68%);filter:blur(12px);pointer-events:none}
+.layout:not(.auth) aside {position:relative;z-index:2;box-shadow:9px 0 28px #b9c4d433,-2px 0 8px #ffffff90;backdrop-filter:blur(16px)}
+.layout:not(.auth) .brandicon {transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease}
+.layout:not(.auth) .brand:hover .brandicon {transform:rotateY(22deg) rotateX(12deg) translateY(-3px);box-shadow:10px 12px 20px #bdc7d8,-8px -8px 18px #fff}
+.layout:not(.auth) .nav {position:relative;transform:translateZ(0);transition:transform .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease}
+.layout:not(.auth) .nav:hover {transform:translateX(4px) translateY(-1px);color:#5e75b1;background:#eaf0f8;box-shadow:4px 5px 12px #cbd2dc,-4px -4px 12px #fff}
+.layout:not(.auth) .nav.active {transform:translateX(3px);box-shadow:inset 4px 4px 8px #cbd1d9,inset -4px -4px 8px #fff,0 5px 14px #9eafd022}
+.layout:not(.auth) .nav svg {transition:transform .3s ease}
+.layout:not(.auth) .nav:hover svg {transform:rotate(-8deg) scale(1.12)}
+.layout:not(.auth) .main header {position:sticky;top:0;z-index:5;background:#e9edf3d9;backdrop-filter:blur(18px);box-shadow:0 5px 18px #c3ccda25}
+.layout:not(.auth) .content {animation:veloraDashboardEnter .65s cubic-bezier(.2,.8,.2,1) both}
+.layout:not(.auth) .content h1 {letter-spacing:-.7px}
+.layout:not(.auth) .stat,.layout:not(.auth) .panel,.layout:not(.auth) .goals article,.layout:not(.auth) .empty {
+ position:relative;transform:perspective(900px) translateZ(0);transform-style:preserve-3d;
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease;
+ border:1px solid #ffffff9c;
+}
+.layout:not(.auth) .stat:before,.layout:not(.auth) .goals article:before {
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(135deg,#ffffff8a,transparent 42%,#9eafd00d);
+ opacity:.8;
+}
+.layout:not(.auth) .stat:hover,.layout:not(.auth) .goals article:hover {
+ transform:perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-6px) translateZ(12px);
+ box-shadow:15px 18px 30px #bdc7d8,-9px -9px 22px #fff;
+}
+.layout:not(.auth) .panel:hover {box-shadow:12px 14px 26px #c2cad6,-9px -9px 22px #fff}
+.layout:not(.auth) .stat strong {display:inline-block;transform:translateZ(18px);transition:transform .3s ease}
+.layout:not(.auth) .stat:hover strong {transform:translateZ(30px) scale(1.035)}
+.layout:not(.auth) .track i {background-size:200% 100%;animation:veloraProgressShimmer 3s linear infinite}
+.layout:not(.auth) .primary {transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.layout:not(.auth) .primary:hover:not(:disabled) {transform:translateY(-3px);filter:saturate(1.12);box-shadow:0 12px 24px #7187ba44,7px 7px 15px #c7ced8}
+.layout:not(.auth) .primary:active:not(:disabled) {transform:translateY(0) scale(.98)}
+.layout:not(.auth) .table-wrap tbody tr {transition:background .2s ease}
+.layout:not(.auth) .table-wrap tbody tr:hover {background:#ffffff55}
+.layout:not(.auth) .modal {animation:veloraModalEnter .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes veloraDashboardEnter {from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes veloraModalEnter {from{opacity:0;transform:translateY(18px) scale(.96) rotateX(5deg)}to{opacity:1;transform:translateY(0) scale(1) rotateX(0)}}
+@keyframes veloraProgressShimmer {0%{background-position:100% 0}100%{background-position:-100% 0}}
+.admin-layout .admin-role-pill {box-shadow:inset 2px 2px 5px #cbd4e6,inset -2px -2px 5px #fff}
+.admin-layout .status-pill {box-shadow:inset 2px 2px 5px #00000008,inset -2px -2px 5px #ffffff70}
+
+/* Android portrait: compact bottom navigation, full-width content and touch targets */
+@media(max-width:760px) {
+ .layout:not(.auth) {display:block;min-height:100dvh;padding-bottom:76px}
+ .layout:not(.auth) aside {
+  position:fixed;left:0;right:0;bottom:0;top:auto;width:100%!important;height:70px;
+  padding:7px 8px max(7px,env(safe-area-inset-bottom));margin:0;
+  display:flex;flex-direction:row;align-items:center;gap:5px;overflow-x:auto;overflow-y:hidden;
+  background:#e9edf3ed;backdrop-filter:blur(20px);box-shadow:0 -8px 28px #aeb9ca45;
+  border-top:1px solid #ffffffbd;scrollbar-width:none;
+ }
+ .layout:not(.auth) aside::-webkit-scrollbar {display:none}
+ .layout:not(.auth) aside .brand,.layout:not(.auth) aside>small,.layout:not(.auth) .sidebottom {display:none!important}
+ .layout:not(.auth) aside>.nav {flex:0 0 auto;width:auto;min-width:61px;height:54px;margin:0;padding:6px 9px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-radius:13px;font-size:9px;line-height:1.1;white-space:nowrap}
+ .layout:not(.auth) aside>.nav svg {width:18px;height:18px}
+ .layout:not(.auth) aside>.nav.active {transform:translateY(-3px);box-shadow:inset 3px 3px 6px #cbd1d9,inset -3px -3px 6px #fff,0 5px 12px #8499c42b}
+ .layout:not(.auth) .main header {height:62px;padding:0 16px}
+ .layout:not(.auth) .main header>span {font-size:10px}
+ .layout:not(.auth) .main header div {gap:9px}
+ .layout:not(.auth) .main header b {max-width:118px;font-size:11px}
+ .layout:not(.auth) .content {width:100%;padding:25px 15px 30px}
+ .layout:not(.auth) .content h1 {font-size:clamp(22px,6vw,27px);line-height:1.2}
+ .layout:not(.auth) .content h2 {font-size:17px}
+ .layout:not(.auth) .stats,.layout:not(.auth) .admin-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:22px 0 28px}
+ .layout:not(.auth) .stat {min-width:0;padding:15px;border-radius:15px}
+ .layout:not(.auth) .stat span {font-size:10px;margin-bottom:8px}
+ .layout:not(.auth) .stat strong {font-size:clamp(16px,4.5vw,21px);overflow-wrap:anywhere}
+ .layout:not(.auth) .goals {grid-template-columns:1fr;gap:13px}
+ .layout:not(.auth) .goals article,.layout:not(.auth) .panel {padding:17px;border-radius:16px}
+ .layout:not(.auth) .panel {max-width:none}
+ .layout:not(.auth) .admin-columns {grid-template-columns:1fr}
+ .layout:not(.auth) .table-wrap table {min-width:600px}
+ .layout:not(.auth) .admin-layout .content {padding:23px 13px 30px}
+ .layout:not(.auth) .admin-layout .main header>div {gap:7px}
+ .layout:not(.auth) .admin-layout .admin-role-pill {font-size:7px;letter-spacing:.5px}
+ .layout:not(.auth) .row-actions {flex-wrap:wrap}
+ .layout:not(.auth) .modal {max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px 20px}
+ .layout:not(.auth) .settings-row {align-items:flex-start;flex-direction:column}
+}
+@media(min-width:761px) and (max-width:1100px) {
+ .layout:not(.auth) aside {width:210px}
+ .layout:not(.auth) .content {padding:30px 26px}
+ .layout:not(.auth) .admin-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(hover:none) {
+ .layout:not(.auth) .stat:hover,.layout:not(.auth) .goals article:hover,.layout:not(.auth) .panel:hover {transform:none}
+ .layout:not(.auth) .nav:active,.layout:not(.auth) .primary:active {transform:scale(.97)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .layout:not(.auth) .content,.layout:not(.auth) .modal,.layout:not(.auth) .track i {animation:none!important}
+ .layout:not(.auth) .stat,.layout:not(.auth) .panel,.layout:not(.auth) .goals article,.layout:not(.auth) .nav,.layout:not(.auth) .primary {transition:none!important}
+}
