@@ -7,7 +7,8 @@ import {supabase,isSupabaseConfigured} from './supabase'
 import './style.css'
 type Method='bkash'|'nagad'|'rocket'|'upay'|'bank'|'card'|'crypto'
 type Profile={id:string;full_name:string;preferred_payment_method:Method;currency:string;role:string}
-type Challenge={id:string;title:string;target_amount:number;saved_amount:number;deadline:string|null;status:string}\ntype PaymentOption={code:Method;display_name:string;is_enabled:boolean;instructions:string|null}
+type Challenge={id:string;title:string;target_amount:number;saved_amount:number;deadline:string|null;status:string}
+type PaymentOption={code:Method;display_name:string;is_enabled:boolean;instructions:string|null}
 const methods:{value:Method;label:string}[]=[{value:'bkash',label:'bKash'},{value:'nagad',label:'Nagad'},{value:'rocket',label:'Rocket'},{value:'upay',label:'Upay'},{value:'bank',label:'Bank'},{value:'card',label:'Card'},{value:'crypto',label:'Crypto'}]
 const cash=(v:number,c='BDT')=>new Intl.NumberFormat('en-BD',{style:'currency',currency:c,maximumFractionDigits:0}).format(v)
 function App(){
