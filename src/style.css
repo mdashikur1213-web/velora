@@ -707,3 +707,16 @@
  .admin-layout .audit-details {max-width:250px}
 }
 @media(prefers-reduced-motion:reduce) {.admin-layout .nav-notification-dot{animation:none}}
+
+
+/* Personal savings planner */
+.savings-intro {margin:18px 0 26px}
+.savings-intro p {color:#7e8ba2;line-height:1.7;margin:8px 0 0;font-size:13px}
+.goal-target {display:block;margin:8px 0 2px;font-size:24px;color:#50658e;letter-spacing:-.5px}
+.goal-plan {font-weight:750;color:#6079ae!important;margin:7px 0 12px!important}
+.challenge-checkin {margin-top:15px}
+.savings-intro {background:linear-gradient(135deg,#e8eef8,#edf1f6)}
+@media(max-width:760px) {
+ .savings-intro {margin:15px 0 22px}
+ .goal-target {font-size:22px}
+}
