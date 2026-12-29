@@ -78,3 +78,70 @@
   .auth .field:focus-within select,
   .auth .field .pass:focus-within {animation:none}
 }
+
+
+/* Strong, clearly visible rotating rainbow focus ring */
+.auth .field input:not(.pass input),
+.auth .field select,
+.auth .field .pass {
+  border:2px solid transparent !important;
+  background:
+    linear-gradient(#e8ecf2,#e8ecf2) padding-box,
+    conic-gradient(from var(--velora-focus-angle,0deg),#ff69b4 0deg,#b56cff 95deg,#648bff 185deg,#45d9e8 270deg,#ff69b4 360deg) border-box !important;
+  background-origin:border-box;
+  background-clip:padding-box,border-box;
+}
+.auth .field:focus-within input:not(.pass input),
+.auth .field:focus-within select,
+.auth .field:focus-within .pass {
+  animation:veloraFocusHue 2.2s linear infinite !important;
+  box-shadow:
+    inset 3px 3px 7px #cbd1d9,
+    inset -3px -3px 7px #fff,
+    0 0 0 2px rgba(255,255,255,.95),
+    0 0 9px 2px rgba(255,105,180,.42),
+    0 0 18px 4px rgba(165,108,255,.34),
+    0 0 28px 5px rgba(69,217,232,.25) !important;
+}
+.auth .field .pass {overflow:visible}
+.auth .field .pass input {
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  animation:none !important;
+}
+.auth .field .pass:focus-within input {box-shadow:none !important}
+@keyframes veloraFocusHue {
+  from {--velora-focus-angle:0deg}
+  to {--velora-focus-angle:360deg}
+}
+/* Keep the complete form reachable while the mobile keyboard is open */
+@media(max-width:600px) {
+  .auth {
+    min-height:100vh;
+    min-height:100svh;
+    height:auto;
+    overflow-x:hidden;
+    overflow-y:auto;
+    justify-content:flex-start;
+    padding-top:max(22px,env(safe-area-inset-top));
+    padding-bottom:max(22px,env(safe-area-inset-bottom));
+  }
+  .auth>.brand {margin-bottom:18px}
+  .auth-stage {flex:0 0 auto}
+  .auth .authcard {max-height:none}
+}
+@media(max-height:720px) and (max-width:600px) {
+  .auth {padding-top:14px;padding-bottom:18px}
+  .auth>.brand {margin-bottom:12px}
+  .auth .authlogo {width:46px;height:46px;margin-bottom:12px}
+  .auth .authcard {padding:22px 20px}
+  .auth .authcard>p {margin-bottom:16px}
+  .auth .field {gap:6px;margin:11px 0}
+  .auth .field input,.auth .field select,.auth .pass {padding-top:11px;padding-bottom:11px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .auth .field:focus-within input:not(.pass input),
+  .auth .field:focus-within select,
+  .auth .field:focus-within .pass {animation:none !important}
+}
