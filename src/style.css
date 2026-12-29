@@ -671,3 +671,39 @@
  .layout:not(.auth) .content,.layout:not(.auth) .modal,.layout:not(.auth) .track i {animation:none!important}
  .layout:not(.auth) .stat,.layout:not(.auth) .panel,.layout:not(.auth) .goals article,.layout:not(.auth) .nav,.layout:not(.auth) .primary {transition:none!important}
 }
+
+
+/* Audit log report: readable event hierarchy and notification badge */
+.admin-layout .nav-notification-dot {
+ width:8px;height:8px;flex:0 0 8px;margin-left:auto;border-radius:50%;
+ background:#e34f68;box-shadow:0 0 0 3px #e34f681c,0 0 10px #e34f6870;
+ animation:veloraNotificationPulse 1.8s ease-in-out infinite;
+}
+@keyframes veloraNotificationPulse {0%,100%{box-shadow:0 0 0 3px #e34f681c,0 0 10px #e34f6870}50%{box-shadow:0 0 0 6px #e34f680d,0 0 14px #e34f6890}}
+.admin-layout .audit-panel {padding:24px 26px}
+.admin-layout .audit-heading {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.admin-layout .audit-heading h2 {margin:0 0 6px}
+.admin-layout .audit-heading p {margin:0;color:#8995a9;font-size:12px}
+.admin-layout .audit-total {flex:0 0 auto;padding:8px 12px;border-radius:999px;background:#e5eaf2;color:#7585a4;font-size:11px;font-weight:750;box-shadow:inset 2px 2px 5px #cbd2de,inset -2px -2px 5px #fff}
+.admin-layout .audit-table {min-width:760px}
+.admin-layout .audit-table th {padding:13px 14px;color:#8996ad;font-size:10px;letter-spacing:1.1px;text-transform:uppercase;border-bottom:1px solid #d8dfeb}
+.admin-layout .audit-table td {padding:16px 14px;vertical-align:middle;border-bottom:1px solid #e0e6ef;font-size:12px}
+.admin-layout .audit-table tbody tr:last-child td {border-bottom:0}
+.admin-layout .audit-action {display:inline-flex;align-items:center;padding:7px 10px;border-radius:8px;background:#e6edf9;color:#6078ad;font-size:11px;font-weight:800;letter-spacing:.15px;text-transform:capitalize}
+.admin-layout .audit-action.approved,.admin-layout .audit-action.rejected {background:#e8edf5;color:#60718f}
+.admin-layout .audit-event-id,.admin-layout .audit-target-id,.admin-layout .audit-time {display:block;margin-top:7px;color:#99a4b6;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.admin-layout .audit-target-id {max-width:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.admin-layout .audit-details {display:grid;gap:7px;min-width:180px;max-width:310px}
+.admin-layout .audit-details>div {display:grid;grid-template-columns:minmax(72px,auto) 1fr;gap:10px;align-items:start}
+.admin-layout .audit-details span {color:#8c99ae;font-size:10px;text-transform:capitalize}
+.admin-layout .audit-details strong {color:#52627d;font-size:10px;font-weight:650;line-height:1.5;overflow-wrap:anywhere;word-break:break-word}
+.admin-layout .audit-table td:last-child {white-space:nowrap}
+@media(max-width:760px) {
+ .admin-layout .audit-panel {padding:16px 14px}
+ .admin-layout .audit-heading {align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}
+ .admin-layout .audit-total {font-size:10px}
+ .admin-layout .audit-table {min-width:700px}
+ .admin-layout .audit-table td {padding:13px 10px}
+ .admin-layout .audit-details {max-width:250px}
+}
+@media(prefers-reduced-motion:reduce) {.admin-layout .nav-notification-dot{animation:none}}
