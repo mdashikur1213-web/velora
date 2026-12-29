@@ -69,7 +69,7 @@ function App(){
 type AdminDeposit={id:string;user_id:string;amount:number;payment_method:Method;sender_reference:string;status:string;admin_note:string|null;created_at:string;profiles?:{full_name:string}|null}
 type AdminRow={id:string;full_name:string;role:string;preferred_payment_method:Method;currency:string;created_at:string}
 function AdminDashboard({user,profile,onOpenMySavings}:{user:User;profile:Profile;onOpenMySavings:()=>void}){
- const [page,setPage]=useState('Overview'),[users,setUsers]=useState<AdminRow[]>([]),[deposits,setDeposits]=useState<AdminDeposit[]>([]),[transactions,setTransactions]=useState<any[]>([]),[challenges,setChallenges]=useState<any[]>([]),[paymentMethods,setPaymentMethods]=useState<any[]>([]),[logs,setLogs]=useState<any[]>([]),[hasUnreadLogs,setHasUnreadLogs]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[search,setSearch]=useState('');
+ const [page,setPage]=useState('Overview'),[users,setUsers]=useState<AdminRow[]>([]),[deposits,setDeposits]=useState<AdminDeposit[]>([]),[transactions,setTransactions]=useState<any[]>([]),[challenges,setChallenges]=useState<any[]>([]),[paymentMethods,setPaymentMethods]=useState<any[]>([]),[logs,setLogs]=useState<any[]>([]),[savingsEntries,setSavingsEntries]=useState<SavingsEntry[]>([]),[hasUnreadLogs,setHasUnreadLogs]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState(''),[search,setSearch]=useState('');
  async function load(){
   if(!supabase)return;setBusy(true);setError('');
   const [u,d,t,c,p,l,se]=await Promise.all([
@@ -78,10 +78,11 @@ function AdminDashboard({user,profile,onOpenMySavings}:{user:User;profile:Profil
    supabase.from('ledger_transactions').select('*, profiles!ledger_transactions_user_id_fkey(full_name)').order('created_at',{ascending:false}),
    supabase.from('savings_challenges').select('*, profiles!savings_challenges_user_id_fkey(full_name)').order('created_at',{ascending:false}),
    supabase.from('payment_methods').select('*').order('display_name'),
-   supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(100)
+   supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(100),
+   supabase.from('savings_entries').select('*').order('saved_on',{ascending:false})
   ]);
-  const firstError=[u,d,t,c,p,l,se].find(x=>x.error)?.error;if(firstError)setError(firstError.message);
-  setUsers((u.data??[]) as AdminRow[]);setDeposits((d.data??[]) as AdminDeposit[]);setTransactions(t.data??[]);setChallenges(c.data??[]);setPaymentMethods(p.data??[]);setLogs(l.data??[]);setSavingsEntries((se.data??[]) as SavingsEntry[]);const latest=(l.data??[])[0]?.created_at;const seen=localStorage.getItem('velora-audit-last-seen');if(latest&&!seen)localStorage.setItem('velora-audit-last-seen',latest);else if(latest&&seen&&new Date(latest)>new Date(seen)&&page!=='Audit Logs')setHasUnreadLogs(true);setBusy(false);
+  const firstError=[u,d,t,c,p,l,se].find(x=>x?.error)?.error;if(firstError)setError(firstError.message);
+  setUsers((u.data??[]) as AdminRow[]);setDeposits((d.data??[]) as AdminDeposit[]);setTransactions(t.data??[]);setChallenges(c.data??[]);setPaymentMethods(p.data??[]);setLogs(l.data??[]);setSavingsEntries((se?.data??[]) as SavingsEntry[]);const latest=(l.data??[])[0]?.created_at;const seen=localStorage.getItem('velora-audit-last-seen');if(latest&&!seen)localStorage.setItem('velora-audit-last-seen',latest);else if(latest&&seen&&new Date(latest)>new Date(seen)&&page!=='Audit Logs')setHasUnreadLogs(true);setBusy(false);
  }
  useEffect(()=>{void load()},[]);
  useEffect(()=>{if(!supabase)return;const channel=supabase.channel('velora-admin-audit-notifications').on('postgres_changes',{event:'INSERT',schema:'public',table:'audit_logs'},()=>{setHasUnreadLogs(true);void load()}).subscribe();return()=>{void supabase!.removeChannel(channel)}},[]);
@@ -102,7 +103,7 @@ function AdminDashboard({user,profile,onOpenMySavings}:{user:User;profile:Profil
  }
  const pending=deposits.filter(d=>d.status==='pending'),balance=transactions.reduce((a,t)=>a+Number(t.amount),0);
  const filteredUsers=users.filter(u=>(u.full_name+' '+u.id+' '+u.role).toLowerCase().includes(search.toLowerCase()));
- const nav:[string,any][]=[['Overview',Home],['Users',Users],['Savings Goals',Target],['Audit Logs',FileText],['Settings',Settings]];
+ const nav:[string,any][]=[['Overview',Home],['Users',Users],['Savings Goals',Target],['Saving Locations',Wallet],['Audit Logs',FileText],['Settings',Settings]];
  return <div className="layout admin-layout">
   <aside><div className="brand"><span className="brandicon"><Wallet/></span> VELORA</div><small>FOUNDER CONSOLE</small>{nav.map(([name,Icon])=><button className={page===name?'nav active':'nav'} onClick={()=>setPage(name)} key={name}><Icon size={18}/>{name}{name==='Audit Logs'&&hasUnreadLogs&&<span className="nav-notification-dot" aria-label="New audit activity"/>}</button>)}<div className="sidebottom"><p><ShieldCheck size={16}/> Founder-level access enabled.</p><button className="nav" onClick={()=>supabase!.auth.signOut()}><LogOut size={18}/> Sign out</button></div></aside>
   <section className="main"><header><span>Admin / {page}</span><div><span className="admin-role-pill">SUPER ADMIN</span><b>{profile.full_name||user.email}</b><button className="text-action" onClick={onOpenMySavings}>My Savings</button><button className="icon-action" onClick={()=>void load()} title="Refresh"><RefreshCw size={17}/></button></div></header>
