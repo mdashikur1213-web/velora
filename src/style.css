@@ -567,3 +567,9 @@
 
 .challenge-checkin {margin-top:14px;width:auto;min-width:150px;padding:11px 16px;font-size:10px}
 .challenge-checkin:disabled {opacity:.55;cursor:not-allowed}
+
+
+.member-payment-info {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.member-payment-info>div {padding:14px;border-radius:13px;background:#e7ebf0;box-shadow:inset 4px 4px 8px #cbd1d9,inset -4px -4px 8px #fff}
+.member-payment-info strong {color:#5d70a3;font-size:12px}
+.member-payment-info p {margin:6px 0 0;color:#8792a3;font-size:11px;line-height:1.6;white-space:pre-wrap}
