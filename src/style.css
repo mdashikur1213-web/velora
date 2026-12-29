@@ -188,7 +188,6 @@
   transform-style:preserve-3d;
   transition:transform 1s cubic-bezier(.68,-.55,.27,1.55);
 }
-.auth-stage.auth-wrapper.auth-card.flipped {transform:rotateY(180deg)}
 .auth-stage.auth-wrapper.auth-card .auth-face {
   position:relative;
   inset:auto;
@@ -200,12 +199,12 @@
   box-shadow:20px 20px 40px var(--auth-shadow),-20px -20px 40px var(--auth-highlight);
   backface-visibility:hidden;
   -webkit-backface-visibility:hidden;
-  transition:none;
+  transition:transform .95s cubic-bezier(.68,-.55,.27,1.55),opacity .3s ease;
 }
 .auth-stage.auth-wrapper.auth-card .auth-login {transform:rotateY(0);opacity:1}
-.auth-stage.auth-wrapper.auth-card .auth-signup {transform:rotateY(180deg);opacity:1}
-.auth-stage.auth-wrapper.auth-card.flipped .auth-login {transform:rotateY(-180deg);pointer-events:none}
-.auth-stage.auth-wrapper.auth-card.flipped .auth-signup {transform:rotateY(0)}
+.auth-stage.auth-wrapper.auth-card .auth-signup {transform:rotateY(180deg);opacity:0}
+.auth-stage.auth-wrapper.auth-card.flipped .auth-login {transform:rotateY(-180deg);opacity:0;pointer-events:none}
+.auth-stage.auth-wrapper.auth-card.flipped .auth-signup {transform:rotateY(0);opacity:1}
 .auth .authlogo {
   width:86px;height:86px;margin:0 auto 18px;border-radius:50%;
   background:var(--auth-surface);color:var(--auth-blue);
