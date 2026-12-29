@@ -11,11 +11,28 @@ type Challenge={id:string;title:string;target_amount:number;saved_amount:number;
 const methods:{value:Method;label:string}[]=[{value:'bkash',label:'bKash'},{value:'nagad',label:'Nagad'},{value:'rocket',label:'Rocket'},{value:'upay',label:'Upay'},{value:'bank',label:'Bank'},{value:'card',label:'Card'},{value:'crypto',label:'Crypto'}]
 const cash=(v:number,c='BDT')=>new Intl.NumberFormat('en-BD',{style:'currency',currency:c,maximumFractionDigits:0}).format(v)
 function App(){
- const [user,setUser]=useState<User|null>(null),[profile,setProfile]=useState<Profile|null>(null),[goals,setGoals]=useState<Challenge[]>([]),[busy,setBusy]=useState(false),[err,setErr]=useState(''),[msg,setMsg]=useState(''),[signup,setSignup]=useState(false),[show,setShow]=useState(false),[page,setPage]=useState('Overview'),[modal,setModal]=useState<'goal'|'deposit'|''>(''),[method,setMethod]=useState<Method>('bkash')
+ const [user,setUser]=useState<User|null>(null),[profile,setProfile]=useState<Profile|null>(null),[goals,setGoals]=useState<Challenge[]>([]),[busy,setBusy]=useState(false),[err,setErr]=useState(''),[msg,setMsg]=useState(''),[signup,setSignup]=useState(false),[signupSuccess,setSignupSuccess]=useState(false),[createdEmail,setCreatedEmail]=useState(''),[show,setShow]=useState(false),[page,setPage]=useState('Overview'),[modal,setModal]=useState<'goal'|'deposit'|''>(''),[method,setMethod]=useState<Method>('bkash')
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setUser(data.session?.user??null));const {data}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>data.subscription.unsubscribe()},[])
  useEffect(()=>{if(!user||!supabase){setProfile(null);setGoals([]);return}let live=true;Promise.all([supabase.from('profiles').select('*').eq('id',uid).single(),supabase.from('savings_challenges').select('*').eq('user_id',uid).order('created_at',{ascending:false})]).then(([p,g])=>{if(!live)return;if(p.error)setErr(p.error.message);else{setProfile(p.data as Profile);setMethod(p.data.preferred_payment_method)}if(g.error)setErr(g.error.message);else setGoals((g.data??[]) as Challenge[])});return()=>{live=false}},[user])
- async function auth(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase)return;setBusy(true);setErr('');setMsg('');const f=new FormData(e.currentTarget),email=String(f.get('email')),password=String(f.get('password'));let r;if(signup){if(password!==String(f.get('confirm'))){setErr('Passwords do not match.');setBusy(false);return}r=await supabase.auth.signUp({email,password,options:{data:{full_name:String(f.get('name')),preferred_payment_method:method}}});if(!r.error&&!r.data.session)setMsg('Account created. Check your email to confirm, then log in.')}else r=await supabase.auth.signInWithPassword({email,password});if(r.error)setErr(r.error.message);setBusy(false)}
+ async function auth(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase)return;setBusy(true);setErr('');setMsg('');const f=new FormData(e.currentTarget),email=String(f.get('email')),password=String(f.get('password'));let r;if(signup){if(password!==String(f.get('confirm'))){setErr('Passwords do not match.');setBusy(false);return}r=await supabase.auth.signUp({email,password,options:{data:{full_name:String(f.get('name')),preferred_payment_method:method}}});if(!r.error){setCreatedEmail(email);setSignupSuccess(true);setSignup(false)}}else r=await supabase.auth.signInWithPassword({email,password});if(r?.error)setErr(r.error.message);setBusy(false)}
  if(!isSupabaseConfigured)return <main className="center"><h1>VELORA</h1><p>Supabase connection is not configured.</p></main>
+ if(!user&&signupSuccess)return <main className="auth">
+  <AuthColorInteraction/>
+  <div className="auth-orb auth-orb-one" aria-hidden="true"/><div className="auth-orb auth-orb-two" aria-hidden="true"/><div className="auth-orb auth-orb-three" aria-hidden="true"/>
+  <div className="brand"><span className="brandicon"><Wallet/></span> VELORA</div>
+  <section className="authcard auth-success-card">
+   <div className="authlogo auth-success-icon"><CheckCircle2 size={42}/></div>
+   <p className="auth-success-kicker">WELCOME TO VELORA</p>
+   <h1>Account Created!</h1>
+   <p className="subtitle">Your account has been created successfully.</p>
+   <div className="auth-success-email"><span>Verification email sent to</span><strong>{createdEmail}</strong></div>
+   <p className="auth-success-copy">Please check your inbox and click the verification link to activate your account. If you don't see it, check your spam folder.</p>
+   <button type="button" className="primary main-btn auth-success-login" onClick={()=>{setSignupSuccess(false);setSignup(false);setErr("");setMsg("Please verify your email before logging in.")}}>GO TO LOGIN <ArrowDownLeft size={19}/></button>
+   <button type="button" className="auth-resend" disabled={busy} onClick={async()=>{if(!supabase)return;setBusy(true);setErr("");setMsg("");const {error}=await supabase.auth.resend({type:"signup",email:createdEmail});if(error)setErr(error.message);else setMsg("Verification email sent again. Please check your inbox.");setBusy(false)}}>{busy?"SENDING…":"Resend verification email"}</button>
+   {err&&<p className="auth-feedback error">{err}</p>}{msg&&<p className="auth-feedback success">{msg}</p>}
+  </section>
+  <footer>A little progress, every day.</footer>
+ </main>
  if(!user)return <main className="auth">
   <AuthColorInteraction/>
   <div className="auth-orb auth-orb-one" aria-hidden="true"/><div className="auth-orb auth-orb-two" aria-hidden="true"/><div className="auth-orb auth-orb-three" aria-hidden="true"/>
