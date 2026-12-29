@@ -420,3 +420,80 @@
   .auth .auth-orb,.auth .electric-border::before,.auth .electric-glow::before,.auth .main-btn::before {animation:none!important}
   .auth-stage.auth-wrapper.auth-card {transition:none}
 }
+
+
+/* Dedicated signup confirmation screen */
+.auth .auth-success-card {
+  width:min(100%,480px);
+  text-align:center;
+  padding:44px 42px;
+  animation:veloraSuccessEnter .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.auth .auth-success-icon {
+  color:#269b7a;
+  box-shadow:9px 9px 18px var(--auth-shadow),-9px -9px 18px var(--auth-highlight),inset 0 0 0 1px #ffffff80;
+  animation:veloraSuccessPop .65s cubic-bezier(.2,1.4,.4,1) both;
+}
+.auth .auth-success-kicker {
+  margin:0 0 8px;
+  color:#7188bd;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2.2px;
+}
+.auth .auth-success-card h1 {
+  margin:0;
+  color:var(--auth-ink);
+  font-size:clamp(25px,5vw,32px);
+  line-height:1.2;
+}
+.auth .auth-success-card .subtitle {
+  margin:10px 0 24px;
+  color:var(--auth-muted);
+  font-size:14px;
+}
+.auth .auth-success-email {
+  display:grid;
+  gap:7px;
+  padding:17px 14px;
+  border-radius:18px;
+  background:var(--auth-surface);
+  box-shadow:inset 6px 6px 12px var(--auth-shadow),inset -6px -6px 12px var(--auth-highlight);
+  overflow-wrap:anywhere;
+}
+.auth .auth-success-email span {font-size:11px;color:var(--auth-muted)}
+.auth .auth-success-email strong {font-size:14px;color:var(--auth-blue)}
+.auth .auth-success-copy {
+  margin:22px 0 8px;
+  color:var(--auth-muted);
+  font-size:12px;
+  line-height:1.8;
+}
+.auth .auth-success-login {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:58px;
+  font-size:14px;
+}
+.auth .auth-resend {
+  display:inline-block;
+  margin:18px auto 0;
+  border:0;
+  padding:8px 12px;
+  color:var(--auth-blue);
+  background:transparent;
+  font-size:12px;
+  font-weight:700;
+}
+.auth .auth-resend:disabled {opacity:.55;cursor:wait}
+@keyframes veloraSuccessEnter {from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes veloraSuccessPop {0%{opacity:0;transform:scale(.65) rotate(-12deg)}70%{transform:scale(1.08) rotate(4deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@media(max-width:480px) {
+ .auth .auth-success-card {padding:34px 24px;border-radius:28px}
+ .auth .auth-success-email strong {font-size:13px}
+}
+@media(prefers-reduced-motion:reduce) {
+ .auth .auth-success-card,.auth .auth-success-icon {animation:none}
+}
