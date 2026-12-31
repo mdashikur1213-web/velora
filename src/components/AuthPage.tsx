@@ -135,6 +135,7 @@ export default function AuthPage() {
 
   return (
     <main className="velora-auth">
+      <AuthColorInteraction />
       <div className="velora-auth-orb velora-auth-orb-one" aria-hidden="true" />
       <div className="velora-auth-orb velora-auth-orb-two" aria-hidden="true" />
       <div className="velora-auth-orb velora-auth-orb-three" aria-hidden="true" />
@@ -229,8 +230,8 @@ function AuthColorInteraction() {
         oldest?.remove()
       }
     }
-    const move = (event: PointerEvent) => addTrail(event.clientX, event.clientY)
-    const down = (event: PointerEvent) => addTrail(event.clientX, event.clientY, true)
+    const move: EventListener = event => { const pointer = event as PointerEvent; addTrail(pointer.clientX, pointer.clientY) }
+    const down: EventListener = event => { const pointer = event as PointerEvent; addTrail(pointer.clientX, pointer.clientY, true) }
     root.addEventListener('pointermove', move, { passive: true })
     root.addEventListener('pointerdown', down, { passive: true })
     return () => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerdown', down) }
