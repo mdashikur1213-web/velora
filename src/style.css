@@ -203,8 +203,7 @@
 }
 .auth-stage.auth-wrapper.auth-card .auth-login {transform:rotateY(0);opacity:1}
 .auth-stage.auth-wrapper.auth-card .auth-signup {transform:rotateY(180deg);opacity:0}
-.auth-stage.auth-wrapper.auth-card.flipped .auth-login {transform:rotateY(-180deg);opacity:0;pointer-events:none}
-.auth-stage.auth-wrapper.auth-card.flipped .auth-signup {transform:rotateY(0);opacity:1}
+
 .auth .authlogo {
   width:86px;height:86px;margin:0 auto 18px;border-radius:50%;
   background:var(--auth-surface);color:var(--auth-blue);
