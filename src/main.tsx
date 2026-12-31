@@ -4,7 +4,8 @@ import type {FormEvent} from 'react'
 import {ArrowDownLeft,ArrowUpRight,Bell,CheckCircle2,ChevronDown,CreditCard,Eye,EyeOff,Home,LogOut,Plus,ShieldCheck,Target,Wallet,Users,ClipboardList,Settings,FileText,Search,Check,X,RefreshCw,TrendingUp,CalendarDays,ChartNoAxesCombined,Lightbulb,Flame,Download,Award,CircleDollarSign,BarChart3,UserCog,Gift} from 'lucide-react'
 import type {User} from '@supabase/supabase-js'
 import {supabase,isSupabaseConfigured} from './supabase'
-import AuthPage from './components/AuthPage'\nimport './style.css'
+import AuthPage from './components/AuthPage'
+import './style.css'
 type Method='bkash'|'nagad'|'rocket'|'upay'|'bank'|'card'|'crypto'
 type Profile={id:string;full_name:string;preferred_payment_method:Method;currency:string;role:string}
 type Challenge={id:string;title:string;target_amount:number;saved_amount:number;deadline:string|null;status:string;saving_frequency:'daily'|'weekly'|'monthly';start_date:string;duration_months:number}
