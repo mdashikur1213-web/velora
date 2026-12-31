@@ -1183,3 +1183,24 @@ button:disabled {
 .velora-auth button:focus-visible{outline:3px solid rgba(83,111,184,.5);outline-offset:3px}
 @media(max-width:480px){.velora-auth{gap:20px;padding:82px 16px 25px}.velora-auth-panel,.velora-auth-success{padding:27px 20px 23px;border-radius:25px}.velora-auth-panel h1,.velora-auth-success h1{font-size:22px}.velora-auth-subtitle{margin-bottom:19px}.velora-auth-orb-one{width:125px;height:125px;left:-25px}.velora-auth-orb-two{width:110px;height:110px;right:-25px}.velora-auth-options{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.velora-auth-card,.velora-auth-panel,.velora-auth-orb{transition:none!important;animation:none!important}}
+
+/* Restore GetLeadExpo-style pointer colour trails and animated electric input edges */
+.velora-auth{--va-swipe-pink:#ff5ab7;--va-swipe-purple:#a66bff;--va-swipe-blue:#4f8cff;--va-swipe-cyan:#32d6e8}
+.velora-auth-color-trail,.velora-auth-click-ripple{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;will-change:transform,opacity}
+.velora-auth-color-trail{width:var(--trail-size,54px);height:var(--trail-size,54px);background:radial-gradient(circle,var(--trail-color) 0%,color-mix(in srgb,var(--trail-color) 42%,transparent) 38%,transparent 72%);filter:blur(8px);opacity:0;animation:veloraTrailFade 1.2s ease-out forwards;mix-blend-mode:multiply}
+.velora-auth-click-ripple{width:22px;height:22px;border:2px solid var(--trail-color);box-shadow:0 0 20px var(--trail-color),inset 0 0 12px var(--trail-color);animation:veloraRipple .85s ease-out forwards}
+@keyframes veloraTrailFade{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}20%{opacity:.72}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+@keyframes veloraRipple{0%{opacity:.8;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(7)}}
+.velora-auth-input-group{isolation:isolate;overflow:visible}
+.velora-auth-electric-border,.velora-auth-electric-glow{position:absolute;inset:-2px;border-radius:17px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.velora-auth-electric-border{z-index:1}
+.velora-auth-electric-glow{inset:-5px;z-index:0;filter:blur(8px)}
+.velora-auth-electric-border:before,.velora-auth-electric-glow:before{content:'';position:absolute;width:180%;height:180%;left:-40%;top:-40%;background:conic-gradient(from 0deg,transparent 0deg 28deg,#32d6e8 48deg,#4f8cff 78deg,#a66bff 96deg,transparent 120deg 360deg);animation:veloraElectricSpin 1.35s linear infinite}
+.velora-auth-electric-border:after{content:'';position:absolute;inset:2px;border-radius:15px;background:#e9edf4}
+.velora-auth-input-group:focus-within .velora-auth-electric-border{opacity:1}
+.velora-auth-input-group:focus-within .velora-auth-electric-glow{opacity:.62}
+.velora-auth-input-group input{z-index:2}
+.velora-auth-input-group label{z-index:3}
+.velora-auth-password{z-index:4}
+@keyframes veloraElectricSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.velora-auth-color-trail,.velora-auth-click-ripple,.velora-auth-electric-border:before,.velora-auth-electric-glow:before{animation:none!important}}
