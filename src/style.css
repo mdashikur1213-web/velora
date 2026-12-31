@@ -978,3 +978,18 @@ button:disabled {
 .auth .password-toggle{z-index:7;pointer-events:auto}
 .auth .authcard form,.auth .authcard .switch-area,.auth .authcard button{pointer-events:auto}
 .auth .auth-color-layer,.auth .auth-orb{pointer-events:none}
+
+
+/* Center the standalone account-created confirmation card */
+.auth .auth-success-card{
+  width:min(100%,480px)!important;
+  max-width:480px;
+  align-self:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box;
+  flex:0 1 480px;
+}
+@media(max-width:600px){
+  .auth .auth-success-card{width:min(100%,480px)!important;padding:34px 24px}
+}
