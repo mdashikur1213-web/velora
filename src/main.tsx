@@ -4,7 +4,7 @@ import type {FormEvent} from 'react'
 import {ArrowDownLeft,ArrowUpRight,Bell,CheckCircle2,ChevronDown,CreditCard,Eye,EyeOff,Home,LogOut,Plus,ShieldCheck,Target,Wallet,Users,ClipboardList,Settings,FileText,Search,Check,X,RefreshCw,TrendingUp,CalendarDays,ChartNoAxesCombined,Lightbulb,Flame,Download,Award,CircleDollarSign,BarChart3,UserCog,Gift} from 'lucide-react'
 import type {User} from '@supabase/supabase-js'
 import {supabase,isSupabaseConfigured} from './supabase'
-import './style.css'
+import AuthPage from './components/AuthPage'\nimport './style.css'
 type Method='bkash'|'nagad'|'rocket'|'upay'|'bank'|'card'|'crypto'
 type Profile={id:string;full_name:string;preferred_payment_method:Method;currency:string;role:string}
 type Challenge={id:string;title:string;target_amount:number;saved_amount:number;deadline:string|null;status:string;saving_frequency:'daily'|'weekly'|'monthly';start_date:string;duration_months:number}
@@ -16,46 +16,8 @@ function App(){
  const [user,setUser]=useState<User|null>(null),[profile,setProfile]=useState<Profile|null>(null),[goals,setGoals]=useState<Challenge[]>([]),[savingsEntries,setSavingsEntries]=useState<SavingsEntry[]>([]),[transactions,setTransactions]=useState<any[]>([]),[paymentOptions,setPaymentOptions]=useState<PaymentOption[]>([]),[deposits,setDeposits]=useState<any[]>([]),[checkins,setCheckins]=useState<any[]>([]),[busy,setBusy]=useState(false),[err,setErr]=useState(''),[msg,setMsg]=useState(''),[signup,setSignup]=useState(false),[signupSuccess,setSignupSuccess]=useState(false),[createdEmail,setCreatedEmail]=useState(''),[show,setShow]=useState(false),[page,setPage]=useState('Overview'),[adminMode,setAdminMode]=useState(true),[modal,setModal]=useState<'goal'|'editGoal'|'entry'|''>(''),[editGoalId,setEditGoalId]=useState(''),[durationValue,setDurationValue]=useState('6'),[customDuration,setCustomDuration]=useState('12'),[entryGoal,setEntryGoal]=useState<string>(''),[entryType,setEntryType]=useState<'save'|'spend'>('save'),[method,setMethod]=useState<Method>('bkash')
  useEffect(()=>{if(!supabase)return;supabase.from('payment_methods').select('*').eq('is_enabled',true).order('display_name').then(({data})=>{if(data)setPaymentOptions(data as PaymentOption[])});supabase.auth.getSession().then(({data})=>setUser(data.session?.user??null));const {data}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user??null));return()=>data.subscription.unsubscribe()},[])
  useEffect(()=>{if(!user||!supabase){setProfile(null);setGoals([]);return}let live=true;Promise.all([supabase.from('profiles').select('*').eq('id',user.id).single(),supabase.from('savings_challenges').select('*').eq('user_id',user.id).order('created_at',{ascending:false}),supabase.from('savings_entries').select('*').eq('user_id',user.id).order('saved_on',{ascending:false}).order('created_at',{ascending:false}),supabase.from('ledger_transactions').select('*').eq('user_id',user.id).order('created_at',{ascending:false}),supabase.from('deposits').select('*').eq('user_id',user.id).order('created_at',{ascending:false}),supabase.from('challenge_checkins').select('*').eq('user_id',user.id).order('checkin_date',{ascending:false})]).then(([p,g,se,t,d,c])=>{if(!live)return;if(p.error)setErr(p.error.message);else{setProfile(p.data as Profile);setMethod(p.data.preferred_payment_method)}if(g.error)setErr(g.error.message);else setGoals((g.data??[]) as Challenge[]);if(se.error)setErr(se.error.message);else setSavingsEntries(se.data??[]);if(t.error)setErr(t.error.message);else setTransactions(t.data??[]);if(d.error)setErr(d.error.message);else setDeposits(d.data??[]);if(c.error)setErr(c.error.message);else setCheckins(c.data??[])});return()=>{live=false}},[user])
- async function auth(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!supabase)return;setBusy(true);setErr('');setMsg('');const f=new FormData(e.currentTarget),email=String(f.get('email')).trim(),password=String(f.get('password'));try{if(signup){if(password!==String(f.get('confirm'))){setErr('Passwords do not match.');setBusy(false);return}const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:String(f.get('name')).trim(),preferred_payment_method:method}}});if(error){const message=error.message.toLowerCase();setErr(message.includes('already')||message.includes('exists')||message.includes('registered')?'This email is already registered. Please log in instead.':error.message)}else if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){setErr('This email is already registered. Please log in instead.')}else{setCreatedEmail(email);setSignupSuccess(true);setSignup(false)}}else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)setErr(error.message)}}catch(error){setErr(error instanceof Error?error.message:'Something went wrong. Please try again.')}finally{setBusy(false)}}
  if(!isSupabaseConfigured)return <main className="center"><h1>VELORA</h1><p>Supabase connection is not configured.</p></main>
- if(!user&&signupSuccess)return <main className="auth">
-  <AuthColorInteraction/>
-  <div className="auth-orb auth-orb-one" aria-hidden="true"/><div className="auth-orb auth-orb-two" aria-hidden="true"/><div className="auth-orb auth-orb-three" aria-hidden="true"/>
-  <div className="brand"><span className="brandicon"><Wallet/></span> VELORA</div>
-  <section className="authcard auth-success-card">
-   <div className="authlogo auth-success-icon"><CheckCircle2 size={42}/></div>
-   <p className="auth-success-kicker">WELCOME TO VELORA</p>
-   <h1>Account Created!</h1>
-   <p className="subtitle">Your account has been created successfully.</p>
-   <div className="auth-success-email"><span>Verification email sent to</span><strong>{createdEmail}</strong></div>
-   <p className="auth-success-copy">Please check your inbox and click the verification link to activate your account. If you don't see it, check your spam folder.</p>
-   <button type="button" className="primary main-btn auth-success-login" onClick={()=>{setSignupSuccess(false);setSignup(false);setErr("");setMsg("Please verify your email before logging in.")}}>GO TO LOGIN <ArrowDownLeft size={19}/></button>
-   <button type="button" className="auth-resend" disabled={busy} onClick={async()=>{if(!supabase)return;setBusy(true);setErr("");setMsg("");const {error}=await supabase.auth.resend({type:"signup",email:createdEmail});if(error)setErr(error.message);else setMsg("Verification email sent again. Please check your inbox.");setBusy(false)}}>{busy?"SENDING…":"Resend verification email"}</button>
-   {err&&<p className="auth-feedback error">{err}</p>}{msg&&<p className="auth-feedback success">{msg}</p>}
-  </section>
-  <footer>A little progress, every day.</footer>
- </main>
- if(!user)return <main className="auth">
-  <AuthColorInteraction/>
-  <div className="auth-orb auth-orb-one" aria-hidden="true"/><div className="auth-orb auth-orb-two" aria-hidden="true"/><div className="auth-orb auth-orb-three" aria-hidden="true"/>
-  <div className="brand"><span className="brandicon"><Wallet/></span> VELORA</div>
-  <div className="auth-wrapper">
-   <div className={`auth-card${signup?" flipped":""}`}>
-    <section className="authcard form-panel auth-face auth-login login-panel" aria-hidden={signup} inert={signup||undefined}>
-     <div className="authlogo"><ShieldCheck size={30}/></div><h1>Welcome back</h1><p className="subtitle">Log in to continue your savings journey</p>
-     <form onSubmit={auth}><AuthInput label="Email address" name="email" type="email"/><AuthInput label="Password" name="password" type="password" passwordToggle/><div className="options"><span/><button type="button" className="forgot" onClick={async()=>{const email=window.prompt("Enter your email");if(email){const {error}=await supabase!.auth.resetPasswordForEmail(email,{redirectTo:location.origin});setErr(error?.message??"");setMsg(error?"":"Password reset email sent.")}}}>Forgot Password?</button></div><button className="primary main-btn" disabled={busy}>{busy?"PLEASE WAIT…":"LOGIN"}</button></form>
-     <div className="switch-area"><span>Don’t have an account?</span><button type="button" className="switch-circle" onClick={()=>{setSignup(true);setErr("");setMsg("")}} aria-label="Open sign up"><Plus size={20}/></button></div>
-    </section>
-    <section className="authcard form-panel auth-face auth-signup signup-panel" aria-hidden={!signup} inert={!signup||undefined}>
-     <div className="authlogo"><ShieldCheck size={30}/></div><h1>Create account</h1><p className="subtitle">Plan your goals and track every bit you save</p>
-     <form onSubmit={auth}><AuthInput label="Full name" name="name" type="text"/><AuthInput label="Email address" name="email" type="email"/><AuthInput label="Password" name="password" type="password" passwordToggle/><AuthInput label="Confirm password" name="confirm" type="password" passwordToggle/><button className="primary main-btn" disabled={busy}>{busy?"PLEASE WAIT…":"CREATE ACCOUNT"}</button></form>
-     <div className="switch-area"><span>Already have an account?</span><button type="button" className="switch-circle" onClick={()=>{setSignup(false);setErr("");setMsg("")}} aria-label="Back to login"><ArrowDownLeft size={20}/></button></div>
-    </section>
-   </div>
-  </div>
-  {err&&<p className="auth-feedback error">{err}</p>}{msg&&<p className="auth-feedback success">{msg}</p>}
-  <footer>A little progress, every day.</footer>
- </main>
+ if(!user)return <AuthPage/>
  if(!profile)return <main className="center"><div className="spinner"/>Loading your account…{err&&<p className="error">{err}</p>}</main>
  if((profile.role==='admin'||profile.role==='super_admin')&&adminMode)return <AdminDashboard user={user} profile={profile} onOpenMySavings={()=>setAdminMode(false)}/>
  const uid=user.id
