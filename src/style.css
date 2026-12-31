@@ -1287,3 +1287,9 @@ button:disabled {
   .velora-auth .velora-auth-orb,.velora-auth .velora-auth-color-trail,.velora-auth .velora-auth-click-ripple,.velora-auth .velora-auth-electric-border:before,.velora-auth .velora-auth-electric-glow:before,.velora-auth .velora-auth-primary:before{animation:none!important}
   .velora-auth .velora-auth-card{transition:none}
 }
+
+
+/* Savings History: expand only its outer panel to the available content width. */
+.content > .savings-history-panel{width:100%;max-width:none;box-sizing:border-box;margin-top:24px}
+.content > .savings-history-panel .table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.content > .savings-history-panel .history-filters{width:100%}
