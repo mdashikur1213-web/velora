@@ -1018,3 +1018,25 @@ button:disabled {
 @media(prefers-reduced-motion:reduce){
  .auth-stage.auth-wrapper.auth-card,.auth-stage.auth-wrapper.auth-card .auth-face{transition:none!important}
 }
+
+/* Make only the currently facing auth panel interactive.
+   The inactive 3D face must never intercept clicks or keyboard focus. */
+.auth-stage.auth-wrapper.auth-card:not(.auth-signup-active) .auth-login{
+  z-index:2!important;
+  pointer-events:auto!important;
+}
+.auth-stage.auth-wrapper.auth-card:not(.auth-signup-active) .auth-signup{
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.auth-stage.auth-wrapper.auth-card.auth-signup-active .auth-login{
+  z-index:1!important;
+  pointer-events:none!important;
+}
+.auth-stage.auth-wrapper.auth-card.auth-signup-active .auth-signup{
+  z-index:2!important;
+  pointer-events:auto!important;
+}
+.auth-stage.auth-wrapper.auth-card .auth-face[inert]{
+  pointer-events:none!important;
+}
