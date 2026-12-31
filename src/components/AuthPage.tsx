@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownLeft, CheckCircle2, Eye, EyeOff, Plus, ShieldCheck, Wallet } from 'lucide-react'
+import { ArrowDownLeft, CheckCircle2, Eye, EyeOff, Loader2, Plus, ShieldCheck, Wallet } from 'lucide-react'
 import { supabase } from '../supabase'
 
 type AuthValues = { email: string; password: string }
 type SignupValues = { name: string; email: string; password: string; confirm: string }
+type FieldErrors = Partial<Record<keyof SignupValues, string>> & { loginEmail?: string; loginPassword?: string }
 const REMEMBER_KEY = 'velora-auth-remember-email'
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function AuthPage() {
   const [flipped, setFlipped] = useState(false)
@@ -12,6 +14,7 @@ export default function AuthPage() {
   const [login, setLogin] = useState<AuthValues>({ email: '', password: '' })
   const [signup, setSignup] = useState<SignupValues>({ name: '', email: '', password: '', confirm: '' })
   const [remember, setRemember] = useState(false)
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [loginError, setLoginError] = useState('')
   const [signupError, setSignupError] = useState('')
   const [notice, setNotice] = useState('')
@@ -33,7 +36,18 @@ export default function AuthPage() {
     setLoginError('')
     setSignupError('')
     setNotice('')
+    setFieldErrors({})
     setFlipped(next)
+  }
+
+  function updateLogin(key: keyof AuthValues, value: string) {
+    setLogin(v => ({ ...v, [key]: value }))
+    setFieldErrors(v => ({ ...v, [key === 'email' ? 'loginEmail' : 'loginPassword']: undefined }))
+  }
+
+  function updateSignup(key: keyof SignupValues, value: string) {
+    setSignup(v => ({ ...v, [key]: value }))
+    setFieldErrors(v => ({ ...v, [key]: undefined }))
   }
 
   async function submitLogin(e: React.FormEvent<HTMLFormElement>) {
@@ -42,16 +56,16 @@ export default function AuthPage() {
     setLoginError('')
     setNotice('')
     const email = login.email.trim()
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setLoginError('Enter a valid email address.')
-      return
-    }
-    if (!login.password) {
-      setLoginError('Enter your password.')
-      return
-    }
+    const errors: FieldErrors = {}
+    if (!email) errors.loginEmail = 'Enter your email address.'
+    else if (!EMAIL_PATTERN.test(email)) errors.loginEmail = 'Enter a valid email address.'
+    if (!login.password) errors.loginPassword = 'Enter your password.'
+    setFieldErrors(errors)
+    if (errors.loginEmail || errors.loginPassword) return
+
     if (remember) localStorage.setItem(REMEMBER_KEY, email)
     else localStorage.removeItem(REMEMBER_KEY)
+
     setBusy(true)
     try {
       const { error } = await supabase.auth.signInWithPassword({ email, password: login.password })
@@ -70,10 +84,16 @@ export default function AuthPage() {
     setNotice('')
     const name = signup.name.trim()
     const email = signup.email.trim()
-    if (!name) return setSignupError('Enter your full name.')
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setSignupError('Enter a valid email address.')
-    if (signup.password.length < 8) return setSignupError('Use at least 8 characters for your password.')
-    if (signup.confirm !== signup.password) return setSignupError('Passwords do not match.')
+    const errors: FieldErrors = {}
+    if (!name) errors.name = 'Enter your full name.'
+    if (!email) errors.email = 'Enter your email address.'
+    else if (!EMAIL_PATTERN.test(email)) errors.email = 'Enter a valid email address.'
+    if (signup.password.length < 8) errors.password = 'Use at least 8 characters.'
+    if (!signup.confirm) errors.confirm = 'Confirm your password.'
+    else if (signup.confirm !== signup.password) errors.confirm = 'Passwords do not match.'
+    setFieldErrors(errors)
+    if (Object.keys(errors).length) return
+
     setBusy(true)
     try {
       const { data, error } = await supabase.auth.signUp({
@@ -92,6 +112,7 @@ export default function AuthPage() {
         setCreatedEmail(email)
         setSuccess(true)
         setSignup({ name: '', email: '', password: '', confirm: '' })
+        setFieldErrors({})
       }
     } catch {
       setSignupError('Unable to create your account right now. Please try again.')
@@ -101,12 +122,12 @@ export default function AuthPage() {
   }
 
   async function forgotPassword() {
-    if (!supabase) return
+    if (!supabase || busy) return
     const email = login.email.trim()
     setLoginError('')
     setNotice('')
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setLoginError('Enter your email address first, then tap Forgot Password.')
+    if (!EMAIL_PATTERN.test(email)) {
+      setFieldErrors(v => ({ ...v, loginEmail: 'Enter a valid email address first.' }))
       return
     }
     setBusy(true)
@@ -150,7 +171,7 @@ export default function AuthPage() {
           <div className="velora-auth-email"><span>Verification email sent to</span><strong>{createdEmail}</strong></div>
           <p className="velora-auth-copy">Please check your inbox and click the verification link to activate your account. If you don't see it, check your spam folder.</p>
           <button type="button" className="velora-auth-primary" onClick={() => { setSuccess(false); switchFace(false); setNotice('Please verify your email before logging in.') }}>GO TO LOGIN <ArrowDownLeft size={18} /></button>
-          <button type="button" className="velora-auth-resend" disabled={busy} onClick={resendVerification}>{busy ? 'SENDING…' : 'Resend verification email'}</button>
+          <button type="button" className="velora-auth-resend" disabled={busy} onClick={resendVerification}>{busy ? <><Loader2 className="velora-auth-spinner" size={15}/> SENDING…</> : 'Resend verification email'}</button>
           {loginError && <p className="velora-auth-alert error" role="alert">{loginError}</p>}
           {notice && <p className="velora-auth-alert success" role="status">{notice}</p>}
         </section>
@@ -162,15 +183,15 @@ export default function AuthPage() {
               <h1>Welcome back</h1>
               <p className="velora-auth-subtitle">Log in to continue your savings journey</p>
               <form onSubmit={submitLogin} noValidate>
-                <AuthField label="Email address" type="email" value={login.email} autoComplete="username" onChange={v => setLogin(s => ({ ...s, email: v }))} />
-                <AuthField label="Password" type="password" value={login.password} autoComplete="current-password" visible={showLoginPassword} onToggle={() => setShowLoginPassword(v => !v)} onChange={v => setLogin(s => ({ ...s, password: v }))} />
+                <AuthField id="velora-login-email" label="Email address" type="email" value={login.email} autoComplete="username" error={fieldErrors.loginEmail} disabled={busy} onChange={v => updateLogin('email', v)} />
+                <AuthField id="velora-login-password" label="Password" type="password" value={login.password} autoComplete="current-password" error={fieldErrors.loginPassword} disabled={busy} visible={showLoginPassword} onToggle={() => setShowLoginPassword(v => !v)} onChange={v => updateLogin('password', v)} />
                 <div className="velora-auth-options">
-                  <label><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} /> Remember me</label>
-                  <button type="button" onClick={forgotPassword} disabled={busy}>Forgot Password?</button>
+                  <label className="velora-auth-checkbox"><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} /> Remember me</label>
+                  <button type="button" onClick={forgotPassword} disabled={busy}>{busy ? 'Please wait…' : 'Forgot Password?'}</button>
                 </div>
                 {loginError && <p className="velora-auth-alert error" role="alert">{loginError}</p>}
                 {notice && <p className="velora-auth-alert success" role="status">{notice}</p>}
-                <button type="submit" className="velora-auth-primary" disabled={busy}>{busy ? 'PLEASE WAIT…' : 'LOGIN'}</button>
+                <button type="submit" className="velora-auth-primary" disabled={busy} data-busy={busy}>{busy && <Loader2 className="velora-auth-spinner" size={16}/ >}{busy ? 'PLEASE WAIT…' : 'LOGIN'}</button>
               </form>
               <div className="velora-auth-switch"><span>Don’t have an account?</span><button type="button" className="velora-auth-switch-circle" onClick={() => switchFace(true)} aria-label="Open sign up"><Plus size={20} /></button></div>
             </section>
@@ -180,12 +201,12 @@ export default function AuthPage() {
               <h1>Create account</h1>
               <p className="velora-auth-subtitle">Plan your goals and track every bit you save</p>
               <form onSubmit={submitSignup} noValidate>
-                <AuthField label="Full name" value={signup.name} autoComplete="name" onChange={v => setSignup(s => ({ ...s, name: v }))} />
-                <AuthField label="Email address" type="email" value={signup.email} autoComplete="email" onChange={v => setSignup(s => ({ ...s, email: v }))} />
-                <AuthField label="Password" type="password" value={signup.password} autoComplete="new-password" visible={showSignupPassword} onToggle={() => setShowSignupPassword(v => !v)} onChange={v => setSignup(s => ({ ...s, password: v }))} />
-                <AuthField label="Confirm password" type="password" value={signup.confirm} autoComplete="new-password" visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(v => !v)} onChange={v => setSignup(s => ({ ...s, confirm: v }))} />
+                <AuthField id="velora-signup-name" label="Full name" value={signup.name} autoComplete="name" error={fieldErrors.name} disabled={busy} onChange={v => updateSignup('name', v)} />
+                <AuthField id="velora-signup-email" label="Email address" type="email" value={signup.email} autoComplete="email" error={fieldErrors.email} disabled={busy} onChange={v => updateSignup('email', v)} />
+                <AuthField id="velora-signup-password" label="Password" type="password" value={signup.password} autoComplete="new-password" error={fieldErrors.password} disabled={busy} visible={showSignupPassword} onToggle={() => setShowSignupPassword(v => !v)} onChange={v => updateSignup('password', v)} />
+                <AuthField id="velora-signup-confirm" label="Confirm password" type="password" value={signup.confirm} autoComplete="new-password" error={fieldErrors.confirm} disabled={busy} visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(v => !v)} onChange={v => updateSignup('confirm', v)} />
                 {signupError && <p className="velora-auth-alert error" role="alert">{signupError}</p>}
-                <button type="submit" className="velora-auth-primary" disabled={busy}>{busy ? 'PLEASE WAIT…' : 'CREATE ACCOUNT'}</button>
+                <button type="submit" className="velora-auth-primary" disabled={busy} data-busy={busy}>{busy && <Loader2 className="velora-auth-spinner" size={16}/ >}{busy ? 'PLEASE WAIT…' : 'CREATE ACCOUNT'}</button>
               </form>
               <div className="velora-auth-switch"><span>Already have an account?</span><button type="button" className="velora-auth-switch-circle" onClick={() => switchFace(false)} aria-label="Back to login"><ArrowDownLeft size={20} /></button></div>
             </section>
@@ -197,44 +218,102 @@ export default function AuthPage() {
   )
 }
 
-function AuthField({ label, type = 'text', value, onChange, autoComplete, visible, onToggle }: {
-  label: string; type?: 'text' | 'email' | 'password'; value: string; onChange: (value: string) => void
-  autoComplete?: string; visible?: boolean; onToggle?: () => void
+function AuthField({ id, label, type = 'text', value, onChange, autoComplete, error, disabled, visible, onToggle }: {
+  id: string; label: string; type?: 'text' | 'email' | 'password'; value: string; onChange: (value: string) => void
+  autoComplete?: string; error?: string; disabled?: boolean; visible?: boolean; onToggle?: () => void
 }) {
   const inputType = type === 'password' && visible ? 'text' : type
-  return <div className="velora-auth-field"><div className="velora-auth-input-group"><div className="velora-auth-electric-glow" aria-hidden="true" /><div className="velora-auth-electric-border" aria-hidden="true" /><input type={inputType} placeholder=" " value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete} required /><label>{label}</label>{onToggle && <button type="button" className="velora-auth-password" onClick={onToggle} aria-label={visible ? 'Hide password' : 'Show password'}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button>}</div></div>
+  const errorId = `${id}-error`
+  return <div className="velora-auth-field">
+    <div className="velora-auth-input-group">
+      <div className="velora-auth-electric-glow" aria-hidden="true" />
+      <div className="velora-auth-electric-border" aria-hidden="true" />
+      <input id={id} type={inputType} placeholder=" " value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete} disabled={disabled} aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} />
+      <label htmlFor={id}>{label}</label>
+      {onToggle && <button type="button" className="velora-auth-password" onClick={onToggle} aria-label={visible ? 'Hide password' : 'Show password'} aria-pressed={visible}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button>}
+    </div>
+    {error && <p id={errorId} className="velora-auth-field-error">{error}</p>}
+  </div>
 }
 
 function AuthColorInteraction() {
+  const MAX_TRAILS = 48
+  const CLEANUP_MS = 1400
   useEffect(() => {
-    const root = document.querySelector('.velora-auth')
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const colors = ['#ff5ab7', '#a66bff', '#4f8cff', '#32d6e8']
+    const layer = document.querySelector<HTMLElement>('.velora-auth-color-layer')
+    const root = layer?.parentElement
+    if (!layer || !root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const styles = getComputedStyle(root)
+    const palette = ['--va-swipe-pink', '--va-swipe-purple', '--va-swipe-blue', '--va-swipe-cyan'].map(token => styles.getPropertyValue(token).trim())
     let colorIndex = 0
-    let last = 0
-    let count = 0
-    const addTrail = (x: number, y: number, click = false) => {
-      const now = performance.now()
-      if (!click && now - last < 24) return
-      last = now
-      const dot = document.createElement('span')
-      dot.className = click ? 'velora-auth-click-ripple' : 'velora-auth-color-trail'
-      dot.style.setProperty('--trail-color', colors[colorIndex++ % colors.length])
-      dot.style.left = x + 'px'
-      dot.style.top = y + 'px'
-      root.appendChild(dot)
-      count++
-      window.setTimeout(() => { dot.remove(); count = Math.max(0, count - 1) }, click ? 900 : 1250)
-      if (count > 55) {
-        const oldest = root.querySelector('.velora-auth-color-trail, .velora-auth-click-ripple')
-        oldest?.remove()
-      }
+    let previousPoint: {x:number;y:number} | null = null
+    let trails: HTMLSpanElement[] = []
+    const timers = new Set<number>()
+    const removeLater = (element: HTMLSpanElement) => {
+      const timer = window.setTimeout(() => { element.remove(); timers.delete(timer) }, CLEANUP_MS)
+      timers.add(timer)
+      element.addEventListener('animationend', () => element.remove(), { once: true })
     }
-    const move: EventListener = event => { const pointer = event as PointerEvent; addTrail(pointer.clientX, pointer.clientY) }
-    const down: EventListener = event => { const pointer = event as PointerEvent; addTrail(pointer.clientX, pointer.clientY, true) }
-    root.addEventListener('pointermove', move, { passive: true })
-    root.addEventListener('pointerdown', down, { passive: true })
-    return () => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerdown', down) }
+    const pointFromEvent = (event: PointerEvent) => {
+      const bounds = root.getBoundingClientRect()
+      return { x: event.clientX - bounds.left, y: event.clientY - bounds.top }
+    }
+    const isEmptyBackground = (event: PointerEvent) => event.target instanceof Element && !event.target.closest('.velora-auth-wrapper, .velora-auth-success, .velora-auth-brand, .velora-auth-footer')
+    const addTrail = (x: number, y: number, touch = false) => {
+      const color = palette[colorIndex % palette.length]
+      if (!color) return
+      colorIndex += 1
+      const trail = document.createElement('span')
+      trail.className = 'velora-auth-color-trail'
+      trail.style.left = `${x}px`
+      trail.style.top = `${y}px`
+      trail.style.setProperty('--trail-color', color)
+      trail.style.setProperty('--trail-size', `${touch ? 240 : 190 + (colorIndex % 3) * 25}px`)
+      layer.append(trail)
+      trails.push(trail)
+      trails = trails.filter(item => item.isConnected)
+      if (trails.length > MAX_TRAILS) trails.shift()?.remove()
+      removeLater(trail)
+    }
+    const addRipple = (x: number, y: number) => {
+      const color = palette[colorIndex % palette.length]
+      if (!color) return
+      colorIndex += 1
+      const ripple = document.createElement('span')
+      ripple.className = 'velora-auth-click-ripple'
+      ripple.style.left = `${x}px`
+      ripple.style.top = `${y}px`
+      ripple.style.setProperty('--trail-color', color)
+      layer.append(ripple)
+      removeLater(ripple)
+    }
+    const onPointerMove = (event: PointerEvent) => {
+      if (!isEmptyBackground(event)) { previousPoint = null; return }
+      const point = pointFromEvent(event)
+      if (previousPoint) {
+        const distance = Math.hypot(point.x - previousPoint.x, point.y - previousPoint.y)
+        const steps = Math.min(3, Math.max(1, Math.floor(distance / 28)))
+        for (let step = 1; step <= steps; step += 1) addTrail(previousPoint.x + (point.x - previousPoint.x) * step / steps, previousPoint.y + (point.y - previousPoint.y) * step / steps, event.pointerType === 'touch')
+      } else addTrail(point.x, point.y, event.pointerType === 'touch')
+      previousPoint = point
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      if ((event.pointerType === 'mouse' && event.button !== 0) || !isEmptyBackground(event)) return
+      const point = pointFromEvent(event)
+      addTrail(point.x, point.y, true)
+      addRipple(point.x, point.y)
+    }
+    const onPointerLeave = () => { previousPoint = null }
+    root.addEventListener('pointermove', onPointerMove, { passive: true })
+    root.addEventListener('pointerdown', onPointerDown, { passive: true })
+    root.addEventListener('pointerleave', onPointerLeave, { passive: true })
+    return () => {
+      root.removeEventListener('pointermove', onPointerMove)
+      root.removeEventListener('pointerdown', onPointerDown)
+      root.removeEventListener('pointerleave', onPointerLeave)
+      timers.forEach(timer => window.clearTimeout(timer))
+      layer.replaceChildren()
+    }
   }, [])
-  return null
+  return <div className="velora-auth-color-layer" aria-hidden="true" />
 }
