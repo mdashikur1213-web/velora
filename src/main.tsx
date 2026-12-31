@@ -39,17 +39,16 @@ function App(){
   <AuthColorInteraction/>
   <div className="auth-orb auth-orb-one" aria-hidden="true"/><div className="auth-orb auth-orb-two" aria-hidden="true"/><div className="auth-orb auth-orb-three" aria-hidden="true"/>
   <div className="brand"><span className="brandicon"><Wallet/></span> VELORA</div>
-  <div className={`auth-stage auth-wrapper auth-card${signup?' flipped':''}`}>
-   <section className="authcard auth-face form-panel auth-login login-panel" aria-hidden={signup} inert={signup||undefined}>
+  <div className="auth-stage auth-wrapper auth-card">
+   {!signup?<section className="authcard auth-face form-panel auth-login login-panel">
     <div className="authlogo"><ShieldCheck size={30}/></div><h1>Welcome back</h1><p className="subtitle">Log in to continue your savings journey</p>
     <form onSubmit={auth}><AuthInput label="Email address" name="email" type="email"/><AuthInput label="Password" name="password" type="password" passwordToggle/><div className="options"><span/><button type="button" className="forgot" onClick={async()=>{const email=window.prompt("Enter your email");if(email){const {error}=await supabase!.auth.resetPasswordForEmail(email,{redirectTo:location.origin});setErr(error?.message??"");setMsg(error?"":"Password reset email sent.")}}}>Forgot Password?</button></div><button className="primary main-btn" disabled={busy}>{busy?"PLEASE WAIT…":"LOGIN"}</button></form>
     <div className="switch-area"><span>Don’t have an account?</span><button type="button" className="switch-circle" onClick={()=>{setSignup(true);setErr("");setMsg("")}} aria-label="Open sign up"><Plus size={20}/></button></div>
-   </section>
-   <section className="authcard auth-face form-panel auth-signup signup-panel" aria-hidden={!signup} inert={!signup||undefined}>
+   </section>:<section className="authcard auth-face form-panel auth-signup signup-panel">
     <div className="authlogo"><ShieldCheck size={30}/></div><h1>Create account</h1><p className="subtitle">Plan your goals and track every bit you save</p>
     <form onSubmit={auth}><AuthInput label="Full name" name="name" type="text"/><AuthInput label="Email address" name="email" type="email"/><AuthInput label="Password" name="password" type="password" passwordToggle/><AuthInput label="Confirm password" name="confirm" type="password" passwordToggle/><button className="primary main-btn" disabled={busy}>{busy?"PLEASE WAIT…":"CREATE ACCOUNT"}</button></form>
     <div className="switch-area"><span>Already have an account?</span><button type="button" className="switch-circle" onClick={()=>{setSignup(false);setErr("");setMsg("")}} aria-label="Back to login"><ArrowDownLeft size={20}/></button></div>
-   </section>
+   </section>}
   </div>
   {err&&<p className="auth-feedback error">{err}</p>}{msg&&<p className="auth-feedback success">{msg}</p>}
   <footer>A little progress, every day.</footer>
