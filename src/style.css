@@ -967,3 +967,14 @@ button:disabled {
 .admin-overview-foot p{font-size:13px;line-height:1.75;color:#7b89a0}
 @media(max-width:900px){.admin-insight-grid{grid-template-columns:1fr}.admin-currency-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.admin-section-heading{align-items:flex-start;flex-direction:column}.admin-overview-foot{grid-template-columns:1fr}.admin-currency-metrics>div{padding:9px}.admin-currency-metrics b{font-size:12px}}
+
+
+/* Authentication interaction fix: render one active form without 3D backface hit-testing */
+.auth-stage.auth-wrapper.auth-card{transform:none!important;transform-style:flat!important;perspective:none!important}
+.auth-stage.auth-wrapper.auth-card .auth-face{display:block;position:relative;grid-area:auto;transform:none!important;opacity:1!important;pointer-events:auto!important;backface-visibility:visible;-webkit-backface-visibility:visible}
+.auth .input-group{isolation:auto}
+.auth .input-group input{z-index:5;pointer-events:auto;cursor:text}
+.auth .input-group label{z-index:6;pointer-events:none}
+.auth .password-toggle{z-index:7;pointer-events:auto}
+.auth .authcard form,.auth .authcard .switch-area,.auth .authcard button{pointer-events:auto}
+.auth .auth-color-layer,.auth .auth-orb{pointer-events:none}
