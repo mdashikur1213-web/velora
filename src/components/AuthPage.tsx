@@ -191,7 +191,7 @@ export default function AuthPage() {
                 </div>
                 {loginError && <p className="velora-auth-alert error" role="alert">{loginError}</p>}
                 {notice && <p className="velora-auth-alert success" role="status">{notice}</p>}
-                <button type="submit" className="velora-auth-primary" disabled={busy} data-busy={busy}>{busy && <Loader2 className="velora-auth-spinner" size={16}/ >}{busy ? 'PLEASE WAIT…' : 'LOGIN'}</button>
+                <button type="submit" className="velora-auth-primary" disabled={busy} data-busy={busy}>{busy && <Loader2 className="velora-auth-spinner" size={16} />}{busy ? 'PLEASE WAIT…' : 'LOGIN'}</button>
               </form>
               <div className="velora-auth-switch"><span>Don’t have an account?</span><button type="button" className="velora-auth-switch-circle" onClick={() => switchFace(true)} aria-label="Open sign up"><Plus size={20} /></button></div>
             </section>
