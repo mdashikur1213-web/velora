@@ -993,3 +993,23 @@ button:disabled {
 @media(max-width:600px){
   .auth .auth-success-card{width:min(100%,480px)!important;padding:34px 24px}
 }
+
+
+/* Safe 3D auth card flip: only the active form is mounted, so inputs stay interactive */
+.auth-stage.auth-wrapper.auth-card{
+  perspective:1400px;
+  transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.2,.75,.25,1);
+}
+.auth-stage.auth-wrapper.auth-card.auth-signup-active{transform:rotateY(180deg)}
+.auth-stage.auth-wrapper.auth-card .auth-face{
+  transform:rotateY(0deg);
+  transform-style:preserve-3d;
+  backface-visibility:visible;
+  -webkit-backface-visibility:visible;
+  transition:transform .72s cubic-bezier(.2,.75,.25,1);
+}
+.auth-stage.auth-wrapper.auth-card.auth-signup-active .auth-face{transform:rotateY(-180deg)}
+@media(prefers-reduced-motion:reduce){
+ .auth-stage.auth-wrapper.auth-card,.auth-stage.auth-wrapper.auth-card .auth-face{transition:none!important}
+}
