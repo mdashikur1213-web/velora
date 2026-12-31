@@ -969,9 +969,9 @@ button:disabled {
 @media(max-width:760px){.admin-section-heading{align-items:flex-start;flex-direction:column}.admin-overview-foot{grid-template-columns:1fr}.admin-currency-metrics>div{padding:9px}.admin-currency-metrics b{font-size:12px}}
 
 
-/* Authentication interaction fix: render one active form without 3D backface hit-testing */
-.auth-stage.auth-wrapper.auth-card{transform:none!important;transform-style:flat!important;perspective:none!important}
-.auth-stage.auth-wrapper.auth-card .auth-face{display:block;position:relative;grid-area:auto;transform:none!important;opacity:1!important;pointer-events:auto!important;backface-visibility:visible;-webkit-backface-visibility:visible}
+/* Authentication interaction fix: keep form controls clickable while allowing the 3D card flip */
+.auth-stage.auth-wrapper.auth-card{transform-style:preserve-3d!important;perspective:1400px!important}
+.auth-stage.auth-wrapper.auth-card .auth-face{display:block;position:relative;grid-area:1/1;opacity:1;pointer-events:auto;backface-visibility:visible;-webkit-backface-visibility:visible}
 .auth .input-group{isolation:auto}
 .auth .input-group input{z-index:5;pointer-events:auto;cursor:text}
 .auth .input-group label{z-index:6;pointer-events:none}
