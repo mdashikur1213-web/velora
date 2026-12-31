@@ -1210,3 +1210,85 @@ button:disabled {
 .velora-auth-password{z-index:4}
 @keyframes veloraElectricSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.velora-auth-color-trail,.velora-auth-click-ripple,.velora-auth-electric-border:before,.velora-auth-electric-glow:before{animation:none!important}}
+
+/* Shared GetLeadExpo authentication interaction and form styling, adapted only to VELORA selectors. */
+.velora-auth{
+  --va-ink:#52617a;
+  --va-muted:#8995a8;
+  --va-blue:#526fbd;
+  --va-blue-deep:#344f9e;
+  --va-error:#b84f65;
+  --va-swipe-pink:rgba(255,92,177,.34);
+  --va-swipe-purple:rgba(166,107,255,.31);
+  --va-swipe-blue:rgba(79,140,255,.31);
+  --va-swipe-cyan:rgba(50,214,232,.33);
+}
+.velora-auth .velora-auth-color-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.velora-auth .velora-auth-color-trail{position:absolute;width:var(--trail-size);height:var(--trail-size);border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--trail-color) 0%,color-mix(in srgb,var(--trail-color) 55%,transparent) 42%,transparent 72%);filter:blur(9px);mix-blend-mode:multiply;animation:veloraAuthSwipe 1.05s ease-out forwards}
+.velora-auth .velora-auth-click-ripple{position:absolute;width:24px;height:24px;border:3px solid var(--trail-color);border-radius:50%;pointer-events:none;box-shadow:0 0 24px var(--trail-color),inset 0 0 16px var(--trail-color);animation:veloraAuthRipple .85s ease-out forwards}
+@keyframes veloraAuthSwipe{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}18%{opacity:.75}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes veloraAuthRipple{0%{opacity:.7;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(8)}}
+.velora-auth .velora-auth-wrapper{z-index:2;width:420px;max-width:100%;perspective:1600px}
+.velora-auth .velora-auth-card{display:grid;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.68,-.55,.27,1.55)}
+.velora-auth .velora-auth-card.flipped{transform:rotateY(180deg)}
+.velora-auth .velora-auth-panel{grid-area:1/1;padding:36px 34px 30px;border-radius:35px;background:var(--va-surface);box-shadow:20px 20px 40px var(--va-shadow),-20px -20px 40px var(--va-light);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:none}
+.velora-auth .velora-auth-panel:hover{box-shadow:20px 20px 40px var(--va-shadow),-20px -20px 40px var(--va-light)}
+.velora-auth .velora-auth-signup{transform:rotateY(180deg)}
+.velora-auth .velora-auth-panel[inert]{pointer-events:none!important}
+.velora-auth .velora-auth-logo{margin:0 auto 18px;width:fit-content;height:auto;padding:10px 18px;border-radius:24px;background:var(--va-surface);box-shadow:9px 9px 18px var(--va-shadow),-9px -9px 18px var(--va-light);transition:transform .4s ease}
+.velora-auth .velora-auth-logo:hover{transform:translateY(-4px)}
+.velora-auth .velora-auth-panel h1{margin:0 0 6px;text-align:center;font-size:26px;font-weight:700;letter-spacing:0;color:var(--va-ink)}
+.velora-auth .velora-auth-subtitle{margin:0 0 26px;text-align:center;color:var(--va-muted);font-size:13px;line-height:1.5}
+.velora-auth .velora-auth-field{margin:0 0 14px}
+.velora-auth .velora-auth-input-group{position:relative;width:100%;height:58px;margin-bottom:6px;border-radius:16px;background:var(--va-surface);box-shadow:none;isolation:isolate;overflow:visible;transition:none}
+.velora-auth .velora-auth-electric-border{position:absolute;inset:-2px;z-index:1;border-radius:19px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.velora-auth .velora-auth-electric-border:before,.velora-auth .velora-auth-electric-glow:before{content:"";position:absolute;width:170%;height:170%;left:-35%;top:-35%;background:conic-gradient(from 0deg,transparent 0deg 30deg,#32d6e8 45deg,#526fbd 80deg,transparent 105deg 360deg);animation:veloraAuthElectricRotate 1.1s linear infinite}
+.velora-auth .velora-auth-electric-border:after{content:"";position:absolute;inset:2px;border-radius:17px;background:var(--va-surface)}
+.velora-auth .velora-auth-electric-glow{position:absolute;inset:-4px;z-index:0;border-radius:21px;overflow:hidden;pointer-events:none;opacity:0;filter:blur(7px)}
+.velora-auth .velora-auth-input-group:focus-within .velora-auth-electric-border{opacity:1}
+.velora-auth .velora-auth-input-group:focus-within .velora-auth-electric-glow{opacity:.55}
+@keyframes veloraAuthElectricRotate{to{transform:rotate(360deg)}}
+.velora-auth .velora-auth-input-group input{position:absolute;inset:2px;width:calc(100% - 4px);height:54px;min-width:0;border:0;outline:0;border-radius:16px;background:var(--va-surface);color:var(--va-ink);font-size:15px;padding:14px 48px 0 18px;z-index:2;box-shadow:inset 6px 6px 12px var(--va-shadow),inset -6px -6px 12px var(--va-light);transition:box-shadow .25s ease}
+.velora-auth .velora-auth-input-group input:focus{box-shadow:inset 3px 3px 7px var(--va-shadow),inset -3px -3px 7px var(--va-light)}
+.velora-auth .velora-auth-input-group input[aria-invalid=true]{box-shadow:inset 3px 3px 7px var(--va-shadow),inset -3px -3px 7px var(--va-light),0 0 0 1.5px var(--va-error)}
+.velora-auth .velora-auth-input-group label{position:absolute;left:20px;top:19px;z-index:3;color:var(--va-muted);font-size:15px;pointer-events:none;transition:all .25s ease}
+.velora-auth .velora-auth-input-group input:focus+label,.velora-auth .velora-auth-input-group input:not(:placeholder-shown)+label{top:9px;font-size:10.5px;color:var(--va-blue);font-weight:600;letter-spacing:.02em}
+.velora-auth .velora-auth-password{position:absolute;right:12px;top:15px;z-index:4;width:30px;height:30px;min-height:30px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:var(--va-muted);cursor:pointer;transition:.2s}
+.velora-auth .velora-auth-password:hover{color:var(--va-blue);transform:scale(1.1);background:transparent}
+.velora-auth .velora-auth-field-error{margin:0;padding:0 6px;color:var(--va-error);font-size:12px;line-height:1.4}
+.velora-auth .velora-auth-options{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 3px 22px;color:var(--va-muted);font-size:13.5px}
+.velora-auth .velora-auth-checkbox{display:flex;align-items:center;gap:7px;cursor:pointer}
+.velora-auth .velora-auth-checkbox input{width:15px;height:15px;accent-color:var(--va-blue)}
+.velora-auth .velora-auth-options button,.velora-auth .velora-auth-resend{min-height:30px;padding:4px 0;border:0;background:transparent;color:var(--va-blue);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.velora-auth .velora-auth-options button:hover,.velora-auth .velora-auth-resend:hover{text-decoration:underline}
+.velora-auth .velora-auth-primary{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:55px;min-height:55px;padding:0 16px;border:0;border-radius:17px;background:var(--va-surface);color:var(--va-blue);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;overflow:hidden;box-shadow:8px 8px 16px var(--va-shadow),-8px -8px 16px var(--va-light);transition:.3s ease}
+.velora-auth .velora-auth-primary:before{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(100%);transition:transform .35s ease;background:linear-gradient(110deg,var(--va-blue),#85d5e8,var(--va-blue));background-size:200% 100%}
+.velora-auth .velora-auth-primary:hover:not(:disabled):before,.velora-auth .velora-auth-primary[data-busy=true]:before{transform:translateY(0);animation:veloraAuthButton 1.5s linear infinite}
+@keyframes veloraAuthButton{to{background-position:200% 50%}}
+.velora-auth .velora-auth-primary:hover:not(:disabled),.velora-auth .velora-auth-primary[data-busy=true]{color:#fff;transform:translateY(-3px);box-shadow:0 10px 25px color-mix(in srgb,var(--va-blue) 35%,transparent)}
+.velora-auth .velora-auth-primary:active:not(:disabled){transform:scale(.97)}
+.velora-auth .velora-auth-primary:disabled{cursor:wait;opacity:1}
+.velora-auth .velora-auth-switch{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;color:var(--va-muted);font-size:12.5px}
+.velora-auth .velora-auth-switch-circle{width:49px;height:49px;min-height:49px;padding:0;border:0;border-radius:50%;background:var(--va-surface);color:var(--va-blue);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:7px 7px 14px var(--va-shadow),-7px -7px 14px var(--va-light);transition:.35s ease}
+.velora-auth .velora-auth-switch-circle:hover{color:#fff;background:var(--va-blue);transform:rotate(180deg) scale(1.08)}
+.velora-auth .velora-auth-alert{margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--va-surface);box-shadow:inset 3px 3px 7px var(--va-shadow),inset -3px -3px 7px var(--va-light);font-size:13px;font-weight:500;line-height:1.5}
+.velora-auth .velora-auth-alert.error{color:var(--va-error)}
+.velora-auth .velora-auth-alert.success{color:var(--va-blue)}
+.velora-auth .velora-auth-footer{position:relative;z-index:2;font-size:12px;color:var(--va-muted);text-align:center}
+.velora-auth .velora-auth-spinner{animation:veloraAuthSpin 1s linear infinite}
+@keyframes veloraAuthSpin{to{transform:rotate(360deg)}}
+.velora-auth .velora-auth-success{padding:36px 34px 30px;border-radius:35px;background:var(--va-surface);box-shadow:20px 20px 40px var(--va-shadow),-20px -20px 40px var(--va-light)}
+.velora-auth .velora-auth-success h1{margin:0 0 6px;font-size:26px;color:var(--va-ink)}
+.velora-auth .velora-auth-kicker{color:var(--va-blue)}
+.velora-auth .velora-auth-email{background:var(--va-surface);box-shadow:inset 3px 3px 7px var(--va-shadow),inset -3px -3px 7px var(--va-light)}
+.velora-auth .velora-auth-copy{color:var(--va-muted)}
+.velora-auth button:focus-visible,.velora-auth input:focus-visible{outline:2px solid var(--va-blue);outline-offset:3px}
+@media(max-width:420px){
+  .velora-auth .velora-auth-panel,.velora-auth .velora-auth-success{padding:28px 20px 24px;border-radius:28px}
+  .velora-auth .velora-auth-options{font-size:12.5px}
+  .velora-auth .velora-auth-panel h1,.velora-auth .velora-auth-success h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .velora-auth .velora-auth-orb,.velora-auth .velora-auth-color-trail,.velora-auth .velora-auth-click-ripple,.velora-auth .velora-auth-electric-border:before,.velora-auth .velora-auth-electric-glow:before,.velora-auth .velora-auth-primary:before{animation:none!important}
+  .velora-auth .velora-auth-card{transition:none}
+}
