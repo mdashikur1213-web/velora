@@ -39,7 +39,7 @@ function App(){
   <AuthColorInteraction/>
   <div className="auth-orb auth-orb-one" aria-hidden="true"/><div className="auth-orb auth-orb-two" aria-hidden="true"/><div className="auth-orb auth-orb-three" aria-hidden="true"/>
   <div className="brand"><span className="brandicon"><Wallet/></span> VELORA</div>
-  <div className={`auth-stage auth-wrapper auth-card${signup?" auth-signup-active":""}`}>
+  <div className={`auth-stage auth-wrapper auth-card${signup?" flipped":""}`}>
    <section className="authcard auth-face form-panel auth-login login-panel" aria-hidden={signup} inert={signup||undefined}>
     <div className="authlogo"><ShieldCheck size={30}/></div><h1>Welcome back</h1><p className="subtitle">Log in to continue your savings journey</p>
     <form onSubmit={auth}><AuthInput label="Email address" name="email" type="email"/><AuthInput label="Password" name="password" type="password" passwordToggle/><div className="options"><span/><button type="button" className="forgot" onClick={async()=>{const email=window.prompt("Enter your email");if(email){const {error}=await supabase!.auth.resetPasswordForEmail(email,{redirectTo:location.origin});setErr(error?.message??"");setMsg(error?"":"Password reset email sent.")}}}>Forgot Password?</button></div><button className="primary main-btn" disabled={busy}>{busy?"PLEASE WAIT…":"LOGIN"}</button></form>
