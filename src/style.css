@@ -995,21 +995,26 @@ button:disabled {
 }
 
 
-/* Safe 3D auth card flip: only the active form is mounted, so inputs stay interactive */
+/* Lovable-style dual-panel 3D auth flip, with inert inactive form for safe interaction */
 .auth-stage.auth-wrapper.auth-card{
-  perspective:1400px;
-  transform-style:preserve-3d;
-  transition:transform .72s cubic-bezier(.2,.75,.25,1);
+  perspective:1600px!important;
+  transform-style:preserve-3d!important;
+  transition:transform 1s cubic-bezier(.68,-.55,.27,1.55);
 }
-.auth-stage.auth-wrapper.auth-card.auth-signup-active{transform:rotateY(180deg)}
+.auth-stage.auth-wrapper.auth-card.auth-signup-active{transform:rotateY(180deg)!important}
 .auth-stage.auth-wrapper.auth-card .auth-face{
-  transform:rotateY(0deg);
+  display:block;
+  position:relative;
+  grid-area:1/1;
   transform-style:preserve-3d;
-  backface-visibility:visible;
-  -webkit-backface-visibility:visible;
-  transition:transform .72s cubic-bezier(.2,.75,.25,1);
+  backface-visibility:hidden!important;
+  -webkit-backface-visibility:hidden!important;
+  transition:transform 1s cubic-bezier(.68,-.55,.27,1.55),opacity .3s ease;
 }
-.auth-stage.auth-wrapper.auth-card.auth-signup-active .auth-face{transform:rotateY(-180deg)}
+.auth-stage.auth-wrapper.auth-card .auth-login{transform:rotateY(0deg);opacity:1}
+.auth-stage.auth-wrapper.auth-card .auth-signup{transform:rotateY(180deg);opacity:1}
+.auth-stage.auth-wrapper.auth-card .auth-face[inert]{pointer-events:none}
+.auth-stage.auth-wrapper.auth-card .auth-face:not([inert]){pointer-events:auto}
 @media(prefers-reduced-motion:reduce){
  .auth-stage.auth-wrapper.auth-card,.auth-stage.auth-wrapper.auth-card .auth-face{transition:none!important}
 }
