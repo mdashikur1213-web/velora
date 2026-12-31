@@ -738,8 +738,8 @@
 @keyframes velora-glow {0%,100%{opacity:.55}50%{opacity:.9}}
 .auth:before {animation:velora-float-a 13s ease-in-out infinite,velora-glow 8s ease-in-out infinite}
 .auth:after {animation:velora-float-b 16s ease-in-out infinite}
-.authcard {transform-style:preserve-3d;animation:velora-enter .65s cubic-bezier(.2,.7,.2,1) both;transition:box-shadow .25s ease,transform .25s ease}
-.authcard:hover {transform:translateY(-3px);box-shadow:18px 20px 38px #c3cad4,-15px -15px 32px #fff}
+.authcard:not(.auth-face) {transform-style:preserve-3d;animation:velora-enter .65s cubic-bezier(.2,.7,.2,1) both;transition:box-shadow .25s ease,transform .25s ease}
+.authcard:not(.auth-face):hover {transform:translateY(-3px);box-shadow:18px 20px 38px #c3cad4,-15px -15px 32px #fff}
 .layout .content>.stats,.layout .content>.panel,.layout .content>.goals,.admin-layout .admin-content>.stats,.admin-layout .admin-content>.panel {animation:velora-enter .55s cubic-bezier(.2,.7,.2,1) both}
 .stats>* {transition:transform .22s ease,box-shadow .22s ease}
 .stats>*:hover {transform:translateY(-3px);box-shadow:0 12px 26px rgba(65,83,119,.10)}
@@ -969,74 +969,71 @@ button:disabled {
 @media(max-width:760px){.admin-section-heading{align-items:flex-start;flex-direction:column}.admin-overview-foot{grid-template-columns:1fr}.admin-currency-metrics>div{padding:9px}.admin-currency-metrics b{font-size:12px}}
 
 
-/* Authentication interaction fix: keep form controls clickable while allowing the 3D card flip */
-.auth-stage.auth-wrapper.auth-card{transform-style:preserve-3d!important;perspective:1400px!important}
-.auth-stage.auth-wrapper.auth-card .auth-face{display:block;position:relative;grid-area:1/1;opacity:1;pointer-events:auto;backface-visibility:visible;-webkit-backface-visibility:visible}
-.auth .input-group{isolation:auto}
-.auth .input-group input{z-index:5;pointer-events:auto;cursor:text}
-.auth .input-group label{z-index:6;pointer-events:none}
-.auth .password-toggle{z-index:7;pointer-events:auto}
-.auth .authcard form,.auth .authcard .switch-area,.auth .authcard button{pointer-events:auto}
-.auth .auth-color-layer,.auth .auth-orb{pointer-events:none}
 
 
-/* Center the standalone account-created confirmation card */
-.auth .auth-success-card{
-  width:min(100%,480px)!important;
-  max-width:480px;
-  align-self:center!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  box-sizing:border-box;
-  flex:0 1 480px;
-}
-@media(max-width:600px){
-  .auth .auth-success-card{width:min(100%,480px)!important;padding:34px 24px}
-}
-
-
-/* Lovable-style dual-panel 3D auth flip, with inert inactive form for safe interaction */
-.auth-stage.auth-wrapper.auth-card{
-  perspective:1600px!important;
-  transform-style:preserve-3d!important;
+/* VELORA authentication card: isolated two-face 3D flip.
+   The form faces are excluded from the generic card entrance/hover transforms above,
+   so no animation can overwrite their rotateY transforms. */
+.auth-stage.auth-wrapper.auth-card {
+  position:relative;
+  z-index:2;
+  display:grid;
+  width:400px;
+  max-width:92%;
+  min-width:0;
+  perspective:1600px;
+  transform-style:preserve-3d;
   transition:transform 1s cubic-bezier(.68,-.55,.27,1.55);
 }
-.auth-stage.auth-wrapper.auth-card.auth-signup-active{transform:rotateY(180deg)!important}
-.auth-stage.auth-wrapper.auth-card .auth-face{
-  display:block;
+.auth-stage.auth-wrapper.auth-card.flipped {
+  transform:rotateY(180deg);
+}
+.auth-stage.auth-wrapper.auth-card .auth-face {
   position:relative;
   grid-area:1/1;
+  min-width:0;
   transform-style:preserve-3d;
-  backface-visibility:hidden!important;
-  -webkit-backface-visibility:hidden!important;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
   transition:transform 1s cubic-bezier(.68,-.55,.27,1.55),opacity .3s ease;
 }
-.auth-stage.auth-wrapper.auth-card .auth-login{transform:rotateY(0deg);opacity:1}
-.auth-stage.auth-wrapper.auth-card .auth-signup{transform:rotateY(180deg);opacity:1}
-.auth-stage.auth-wrapper.auth-card .auth-face[inert]{pointer-events:none}
-.auth-stage.auth-wrapper.auth-card .auth-face:not([inert]){pointer-events:auto}
-@media(prefers-reduced-motion:reduce){
- .auth-stage.auth-wrapper.auth-card,.auth-stage.auth-wrapper.auth-card .auth-face{transition:none!important}
+.auth-stage.auth-wrapper.auth-card .auth-login {
+  transform:rotateY(0deg);
+  opacity:1;
 }
-
-/* Make only the currently facing auth panel interactive.
-   The inactive 3D face must never intercept clicks or keyboard focus. */
-.auth-stage.auth-wrapper.auth-card:not(.auth-signup-active) .auth-login{
-  z-index:2!important;
-  pointer-events:auto!important;
+.auth-stage.auth-wrapper.auth-card .auth-signup {
+  transform:rotateY(180deg);
+  opacity:1;
 }
-.auth-stage.auth-wrapper.auth-card:not(.auth-signup-active) .auth-signup{
-  z-index:1!important;
+.auth-stage.auth-wrapper.auth-card .auth-face[inert] {
   pointer-events:none!important;
 }
-.auth-stage.auth-wrapper.auth-card.auth-signup-active .auth-login{
-  z-index:1!important;
-  pointer-events:none!important;
+.auth-stage.auth-wrapper.auth-card .auth-face:not([inert]) {
+  pointer-events:auto;
 }
-.auth-stage.auth-wrapper.auth-card.auth-signup-active .auth-signup{
-  z-index:2!important;
-  pointer-events:auto!important;
+.auth-stage.auth-wrapper.auth-card .auth-face:hover {
+  box-shadow:20px 20px 40px var(--auth-shadow),-20px -20px 40px var(--auth-highlight);
 }
-.auth-stage.auth-wrapper.auth-card .auth-face[inert]{
-  pointer-events:none!important;
+.auth-stage.auth-wrapper.auth-card .auth-face .input-group input {
+  z-index:5;
+  pointer-events:auto;
+  cursor:text;
+}
+.auth-stage.auth-wrapper.auth-card .auth-face .input-group label {
+  z-index:6;
+  pointer-events:none;
+}
+.auth-stage.auth-wrapper.auth-card .auth-face .password-toggle {
+  z-index:7;
+  pointer-events:auto;
+}
+.auth-stage.auth-wrapper.auth-card .auth-face form,
+.auth-stage.auth-wrapper.auth-card .auth-face .switch-area,
+.auth-stage.auth-wrapper.auth-card .auth-face button {
+  pointer-events:auto;
+}
+.auth .auth-color-layer,.auth .auth-orb {pointer-events:none}
+@media(prefers-reduced-motion:reduce) {
+  .auth-stage.auth-wrapper.auth-card,
+  .auth-stage.auth-wrapper.auth-card .auth-face {transition:none!important}
 }
