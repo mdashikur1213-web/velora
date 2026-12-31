@@ -201,5 +201,39 @@ function AuthField({ label, type = 'text', value, onChange, autoComplete, visibl
   autoComplete?: string; visible?: boolean; onToggle?: () => void
 }) {
   const inputType = type === 'password' && visible ? 'text' : type
-  return <div className="velora-auth-field"><div className="velora-auth-input-group"><input type={inputType} placeholder=" " value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete} required /><label>{label}</label>{onToggle && <button type="button" className="velora-auth-password" onClick={onToggle} aria-label={visible ? 'Hide password' : 'Show password'}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button>}</div></div>
+  return <div className="velora-auth-field"><div className="velora-auth-input-group"><div className="velora-auth-electric-glow" aria-hidden="true" /><div className="velora-auth-electric-border" aria-hidden="true" /><input type={inputType} placeholder=" " value={value} onChange={e => onChange(e.target.value)} autoComplete={autoComplete} required /><label>{label}</label>{onToggle && <button type="button" className="velora-auth-password" onClick={onToggle} aria-label={visible ? 'Hide password' : 'Show password'}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button>}</div></div>
+}
+
+function AuthColorInteraction() {
+  useEffect(() => {
+    const root = document.querySelector('.velora-auth')
+    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const colors = ['#ff5ab7', '#a66bff', '#4f8cff', '#32d6e8']
+    let colorIndex = 0
+    let last = 0
+    let count = 0
+    const addTrail = (x: number, y: number, click = false) => {
+      const now = performance.now()
+      if (!click && now - last < 24) return
+      last = now
+      const dot = document.createElement('span')
+      dot.className = click ? 'velora-auth-click-ripple' : 'velora-auth-color-trail'
+      dot.style.setProperty('--trail-color', colors[colorIndex++ % colors.length])
+      dot.style.left = x + 'px'
+      dot.style.top = y + 'px'
+      root.appendChild(dot)
+      count++
+      window.setTimeout(() => { dot.remove(); count = Math.max(0, count - 1) }, click ? 900 : 1250)
+      if (count > 55) {
+        const oldest = root.querySelector('.velora-auth-color-trail, .velora-auth-click-ripple')
+        oldest?.remove()
+      }
+    }
+    const move = (event: PointerEvent) => addTrail(event.clientX, event.clientY)
+    const down = (event: PointerEvent) => addTrail(event.clientX, event.clientY, true)
+    root.addEventListener('pointermove', move, { passive: true })
+    root.addEventListener('pointerdown', down, { passive: true })
+    return () => { root.removeEventListener('pointermove', move); root.removeEventListener('pointerdown', down) }
+  }, [])
+  return null
 }
